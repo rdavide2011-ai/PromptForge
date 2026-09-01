@@ -2,46 +2,29 @@
 <html lang="it">
 
 <head>
-
 <meta charset="UTF-8">
 
 <meta name="viewport"
-content="width=device-width,
-initial-scale=1.0,
-maximum-scale=1.0,
-minimum-scale=1.0,
-user-scalable=no,
-viewport-fit=cover">
+      content="width=device-width,
+      initial-scale=1.0,
+      maximum-scale=1.0,
+      minimum-scale=1.0,
+      user-scalable=no,
+      viewport-fit=cover">
 
 <meta name="theme-color" content="#07080c">
-
 <meta name="mobile-web-app-capable" content="yes">
-
 <meta name="apple-mobile-web-app-capable" content="yes">
-
-<meta name="apple-mobile-web-app-status-bar-style"
-content="black-translucent">
-
-<meta name="apple-mobile-web-app-title"
-content="PromptForge">
-
-<meta name="application-name"
-content="PromptForge">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PromptForge">
+<meta name="application-name" content="PromptForge">
 
 <meta name="description"
-content="PromptForge - AI Prompt Generator">
-
-
-<!--
-    =====================================================
-    PWA / APK SUPPORT
-    =====================================================
--->
+      content="PromptForge - AI Prompt Generator">
 
 <link rel="manifest" href="manifest.json">
 
 <title>PromptForge</title>
-
 
 <style>
 
@@ -49,33 +32,32 @@ content="PromptForge - AI Prompt Generator">
    RESET
 ===================================================== */
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    -webkit-tap-highlight-color:transparent;
-    -webkit-touch-callout:none;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
 }
 
-html{
-    min-height:100%;
-    background:#07080c;
-    overscroll-behavior:none;
+html {
+    min-height: 100%;
+    background: #07080c;
+    overscroll-behavior: none;
 }
 
-body{
-    min-height:100vh;
-    min-height:100dvh;
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
 
     background:
         radial-gradient(
             circle at 50% -10%,
-            rgba(124,92,255,.20),
+            rgba(124, 92, 255, .20),
             transparent 34%
         ),
         #07080c;
 
-    color:#fff;
+    color: #fff;
 
     font-family:
         -apple-system,
@@ -85,36 +67,35 @@ body{
         Arial,
         sans-serif;
 
-    overflow-x:hidden;
+    overflow-x: hidden;
+    overscroll-behavior-y: none;
 
-    overscroll-behavior-y:none;
-
-    padding-bottom:
-        env(safe-area-inset-bottom);
+    padding-bottom: env(safe-area-inset-bottom);
 }
 
 button,
 input,
-textarea{
-    font:inherit;
+textarea {
+    font: inherit;
 }
 
-button{
-    border:0;
-    color:inherit;
-    cursor:pointer;
+button {
+    border: 0;
+    color: inherit;
+    cursor: pointer;
 }
 
 input,
-textarea{
-    -webkit-user-select:text;
-    user-select:text;
+textarea {
+    -webkit-user-select: text;
+    user-select: text;
 }
 
 button,
 .option,
-.category-card{
-    touch-action:manipulation;
+.category-card,
+.upload-box {
+    touch-action: manipulation;
 }
 
 
@@ -122,34 +103,26 @@ button,
    VARIABLES
 ===================================================== */
 
-:root{
+:root {
 
-    --bg:#07080c;
+    --bg: #07080c;
+    --surface: #101219;
+    --surface2: #151720;
 
-    --surface:#101219;
+    --border: rgba(255,255,255,.08);
+    --borderLight: rgba(255,255,255,.14);
 
-    --surface2:#151720;
+    --text: #fff;
+    --muted: #777b88;
+    --secondary: #b0b3be;
 
-    --border:rgba(255,255,255,.08);
+    --accent: #7c5cff;
+    --accent2: #a991ff;
 
-    --borderLight:rgba(255,255,255,.14);
+    --success: #45dfa0;
 
-    --text:#fff;
-
-    --muted:#777b88;
-
-    --secondary:#b0b3be;
-
-    --accent:#7c5cff;
-
-    --accent2:#a991ff;
-
-    --success:#45dfa0;
-
-    --safeTop:env(safe-area-inset-top);
-
-    --safeBottom:env(safe-area-inset-bottom);
-
+    --safeTop: env(safe-area-inset-top);
+    --safeBottom: env(safe-area-inset-bottom);
 }
 
 
@@ -157,21 +130,17 @@ button,
    APP
 ===================================================== */
 
-.app{
+.app {
+    width: 100%;
+    max-width: 560px;
+    min-height: 100dvh;
 
-    width:100%;
-
-    max-width:560px;
-
-    min-height:100dvh;
-
-    margin:auto;
+    margin: auto;
 
     padding:
         calc(12px + var(--safeTop))
         16px
         calc(30px + var(--safeBottom));
-
 }
 
 
@@ -179,43 +148,31 @@ button,
    HEADER
 ===================================================== */
 
-.app-header{
+.app-header {
+    height: 58px;
 
-    height:58px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 
-    display:flex;
-
-    align-items:center;
-
-    justify-content:space-between;
-
-    margin-bottom:14px;
-
+    margin-bottom: 14px;
 }
 
-.brand{
-
-    display:flex;
-
-    align-items:center;
-
-    gap:11px;
-
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
 }
 
-.brand-logo{
+.brand-logo {
+    width: 42px;
+    height: 42px;
 
-    width:42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-    height:42px;
-
-    display:flex;
-
-    align-items:center;
-
-    justify-content:center;
-
-    border-radius:14px;
+    border-radius: 14px;
 
     background:
         linear-gradient(
@@ -228,48 +185,35 @@ button,
         0 8px 28px
         rgba(124,92,255,.30);
 
-    font-size:21px;
-
-    font-weight:900;
-
+    font-size: 21px;
+    font-weight: 900;
 }
 
-.brand-name{
-
-    font-size:18px;
-
-    font-weight:850;
-
-    letter-spacing:-.5px;
-
+.brand-name {
+    font-size: 18px;
+    font-weight: 850;
+    letter-spacing: -.5px;
 }
 
-.brand-subtitle{
-
-    color:var(--muted);
-
-    font-size:10px;
-
-    margin-top:2px;
-
+.brand-subtitle {
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 2px;
 }
 
-.version{
+.version {
+    padding: 6px 9px;
 
-    padding:6px 9px;
+    border-radius: 20px;
 
-    border-radius:20px;
+    border: 1px solid var(--border);
 
-    border:1px solid var(--border);
+    background: rgba(255,255,255,.035);
 
-    background:rgba(255,255,255,.035);
+    color: var(--muted);
 
-    color:var(--muted);
-
-    font-size:10px;
-
-    font-weight:700;
-
+    font-size: 10px;
+    font-weight: 700;
 }
 
 
@@ -277,43 +221,30 @@ button,
    SCREENS
 ===================================================== */
 
-.screen{
-
-    display:none;
+.screen {
+    display: none;
 
     animation:
         screenIn
         .24s
         cubic-bezier(.2,.8,.2,1);
-
 }
 
-.screen.active{
-
-    display:block;
-
+.screen.active {
+    display: block;
 }
 
-@keyframes screenIn{
+@keyframes screenIn {
 
-    from{
-
-        opacity:0;
-
-        transform:
-            translateY(10px);
-
+    from {
+        opacity: 0;
+        transform: translateY(10px);
     }
 
-    to{
-
-        opacity:1;
-
-        transform:
-            translateY(0);
-
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
-
 }
 
 
@@ -321,26 +252,19 @@ button,
    HOME
 ===================================================== */
 
-.hero{
-
+.hero {
     padding:
-        18px
-        2px
-        25px;
-
+        18px 2px 25px;
 }
 
-.hero-badge{
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
 
-    display:inline-flex;
+    padding: 7px 10px;
 
-    align-items:center;
-
-    gap:6px;
-
-    padding:7px 10px;
-
-    border-radius:30px;
+    border-radius: 30px;
 
     border:
         1px solid
@@ -349,18 +273,15 @@ button,
     background:
         rgba(124,92,255,.08);
 
-    color:#c6baff;
+    color: #c6baff;
 
-    font-size:10px;
+    font-size: 10px;
+    font-weight: 750;
 
-    font-weight:750;
-
-    margin-bottom:15px;
-
+    margin-bottom: 15px;
 }
 
-.hero h1{
-
+.hero h1 {
     font-size:
         clamp(
             32px,
@@ -368,16 +289,13 @@ button,
             48px
         );
 
-    line-height:.98;
+    line-height: .98;
+    letter-spacing: -2px;
 
-    letter-spacing:-2px;
-
-    margin-bottom:14px;
-
+    margin-bottom: 14px;
 }
 
-.gradient{
-
+.gradient {
     background:
         linear-gradient(
             90deg,
@@ -385,52 +303,36 @@ button,
             #c6baff
         );
 
-    -webkit-background-clip:text;
+    -webkit-background-clip: text;
+    background-clip: text;
 
-    background-clip:text;
-
-    color:transparent;
-
+    color: transparent;
 }
 
-.hero p{
+.hero p {
+    color: var(--secondary);
 
-    color:var(--secondary);
-
-    font-size:14px;
-
-    line-height:1.55;
-
+    font-size: 14px;
+    line-height: 1.55;
 }
 
-.section-header{
-
-    display:flex;
-
-    justify-content:space-between;
-
-    align-items:center;
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 
     margin:
-        0 2px
-        11px;
-
+        0 2px 11px;
 }
 
-.section-title{
-
-    font-size:13px;
-
-    font-weight:800;
-
+.section-title {
+    font-size: 13px;
+    font-weight: 800;
 }
 
-.section-count{
-
-    color:var(--muted);
-
-    font-size:10px;
-
+.section-count {
+    color: var(--muted);
+    font-size: 10px;
 }
 
 
@@ -438,31 +340,24 @@ button,
    CATEGORY GRID
 ===================================================== */
 
-.category-grid{
-
-    display:grid;
+.category-grid {
+    display: grid;
 
     grid-template-columns:
-        repeat(
-            2,
-            minmax(0,1fr)
-        );
+        repeat(2, minmax(0, 1fr));
 
-    gap:10px;
-
+    gap: 10px;
 }
 
-.category-card{
+.category-card {
+    min-height: 145px;
 
-    min-height:145px;
+    position: relative;
+    overflow: hidden;
 
-    position:relative;
+    padding: 16px;
 
-    overflow:hidden;
-
-    padding:16px;
-
-    border-radius:20px;
+    border-radius: 20px;
 
     border:
         1px solid
@@ -475,94 +370,73 @@ button,
             rgba(255,255,255,.015)
         );
 
-    text-align:left;
+    text-align: left;
 
     transition:
         transform .15s;
-
 }
 
-.category-card::after{
+.category-card::after {
+    content: "";
 
-    content:"";
+    position: absolute;
 
-    position:absolute;
+    width: 100px;
+    height: 100px;
 
-    width:100px;
+    right: -40px;
+    bottom: -45px;
 
-    height:100px;
-
-    right:-40px;
-
-    bottom:-45px;
-
-    border-radius:50%;
+    border-radius: 50%;
 
     background:
         var(--category-color);
 
-    opacity:.13;
+    opacity: .13;
 
-    filter:blur(30px);
-
+    filter: blur(30px);
 }
 
-.category-card:active{
-
-    transform:
-        scale(.975);
-
+.category-card:active {
+    transform: scale(.975);
 }
 
-.category-icon{
+.category-icon {
+    width: 44px;
+    height: 44px;
 
-    width:44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-    height:44px;
-
-    display:flex;
-
-    align-items:center;
-
-    justify-content:center;
-
-    border-radius:14px;
+    border-radius: 14px;
 
     background:
         rgba(255,255,255,.055);
 
-    font-size:21px;
+    font-size: 21px;
 
-    margin-bottom:14px;
-
+    margin-bottom: 14px;
 }
 
-.category-name{
+.category-name {
+    position: relative;
+    z-index: 2;
 
-    position:relative;
+    font-size: 14px;
+    font-weight: 800;
 
-    z-index:2;
-
-    font-size:14px;
-
-    font-weight:800;
-
-    margin-bottom:5px;
-
+    margin-bottom: 5px;
 }
 
-.category-description{
+.category-description {
+    position: relative;
+    z-index: 2;
 
-    position:relative;
+    color: var(--muted);
 
-    z-index:2;
-
-    color:var(--muted);
-
-    font-size:10px;
-
-    line-height:1.4;
-
+    font-size: 10px;
+    line-height: 1.4;
 }
 
 
@@ -570,28 +444,22 @@ button,
    TOP
 ===================================================== */
 
-.screen-top{
-
-    display:flex;
-
-    align-items:center;
-
-    gap:11px;
+.screen-top {
+    display: flex;
+    align-items: center;
+    gap: 11px;
 
     margin:
         8px 0 20px;
-
 }
 
-.back-button{
+.back-button {
+    flex-shrink: 0;
 
-    flex-shrink:0;
+    width: 44px;
+    height: 44px;
 
-    width:44px;
-
-    height:44px;
-
-    border-radius:14px;
+    border-radius: 14px;
 
     background:
         var(--surface);
@@ -600,39 +468,26 @@ button,
         1px solid
         var(--border);
 
-    display:flex;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-    align-items:center;
-
-    justify-content:center;
-
-    font-size:21px;
-
+    font-size: 21px;
 }
 
-.back-button:active{
-
-    transform:
-        scale(.94);
-
+.back-button:active {
+    transform: scale(.94);
 }
 
-.screen-title h2{
-
-    font-size:20px;
-
-    letter-spacing:-.6px;
-
+.screen-title h2 {
+    font-size: 20px;
+    letter-spacing: -.6px;
 }
 
-.screen-title p{
-
-    color:var(--muted);
-
-    font-size:10px;
-
-    margin-top:4px;
-
+.screen-title p {
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 4px;
 }
 
 
@@ -640,50 +495,39 @@ button,
    PROGRESS
 ===================================================== */
 
-.progress-wrapper{
-
+.progress-wrapper {
     margin:
-        0 2px
-        25px;
-
+        0 2px 25px;
 }
 
-.progress-info{
+.progress-info {
+    display: flex;
+    justify-content: space-between;
 
-    display:flex;
+    color: var(--muted);
 
-    justify-content:space-between;
+    font-size: 10px;
 
-    color:var(--muted);
-
-    font-size:10px;
-
-    margin-bottom:7px;
-
+    margin-bottom: 7px;
 }
 
-.progress-track{
+.progress-track {
+    height: 4px;
+    width: 100%;
 
-    height:4px;
-
-    width:100%;
-
-    border-radius:20px;
+    border-radius: 20px;
 
     background:
         rgba(255,255,255,.07);
 
-    overflow:hidden;
-
+    overflow: hidden;
 }
 
-.progress-bar{
+.progress-bar {
+    height: 100%;
+    width: 0;
 
-    height:100%;
-
-    width:0;
-
-    border-radius:20px;
+    border-radius: 20px;
 
     background:
         linear-gradient(
@@ -692,8 +536,7 @@ button,
             var(--accent2)
         );
 
-    transition:.25s;
-
+    transition: .25s;
 }
 
 
@@ -701,30 +544,23 @@ button,
    STEP
 ===================================================== */
 
-.step-header{
-
+.step-header {
     margin:
-        0 2px
-        25px;
-
+        0 2px 25px;
 }
 
-.step-number{
+.step-number {
+    display: inline-block;
 
-    display:inline-block;
+    color: #bdb1ff;
 
-    color:#bdb1ff;
+    font-size: 11px;
+    font-weight: 800;
 
-    font-size:11px;
-
-    font-weight:800;
-
-    margin-bottom:10px;
-
+    margin-bottom: 10px;
 }
 
-.step-title{
-
+.step-title {
     font-size:
         clamp(
             27px,
@@ -732,81 +568,69 @@ button,
             36px
         );
 
-    line-height:1.05;
+    line-height: 1.05;
+    letter-spacing: -1px;
 
-    letter-spacing:-1px;
-
-    margin-bottom:9px;
-
+    margin-bottom: 9px;
 }
 
-.step-description{
+.step-description {
+    color: var(--secondary);
 
-    color:var(--secondary);
-
-    font-size:12px;
-
-    line-height:1.5;
-
+    font-size: 12px;
+    line-height: 1.5;
 }
 
-.question-area{
-
-    min-height:245px;
-
+.question-area {
+    min-height: 245px;
 }
 
-.form-label{
 
-    display:block;
+/* =====================================================
+   FORM
+===================================================== */
 
-    font-size:13px;
+.form-label {
+    display: block;
 
-    font-weight:800;
+    font-size: 13px;
+    font-weight: 800;
 
-    margin-bottom:8px;
-
+    margin-bottom: 8px;
 }
 
-.form-help{
+.form-help {
+    color: var(--muted);
 
-    color:var(--muted);
+    font-size: 10px;
+    line-height: 1.4;
 
-    font-size:10px;
-
-    line-height:1.4;
-
-    margin-bottom:10px;
-
+    margin-bottom: 10px;
 }
 
-.optional{
+.optional {
+    display: inline-block;
 
-    display:inline-block;
+    margin-left: 5px;
 
-    margin-left:5px;
+    padding: 3px 7px;
 
-    padding:3px 7px;
-
-    border-radius:20px;
+    border-radius: 20px;
 
     background:
         rgba(69,223,160,.10);
 
-    color:#65e5aa;
+    color: #65e5aa;
 
-    font-size:8px;
+    font-size: 8px;
+    font-weight: 800;
 
-    font-weight:800;
-
-    vertical-align:middle;
-
+    vertical-align: middle;
 }
 
 input,
-textarea{
-
-    width:100%;
+textarea {
+    width: 100%;
 
     border:
         1px solid
@@ -818,51 +642,41 @@ textarea{
     color:
         var(--text);
 
-    border-radius:17px;
+    border-radius: 17px;
 
-    outline:none;
+    outline: none;
 
-    font-size:15px;
-
+    font-size: 15px;
 }
 
-input{
-
-    min-height:55px;
-
-    padding:15px;
-
+input {
+    min-height: 55px;
+    padding: 15px;
 }
 
-textarea{
+textarea {
+    min-height: 145px;
 
-    min-height:145px;
+    padding: 15px;
 
-    padding:15px;
+    resize: none;
 
-    resize:none;
-
-    line-height:1.55;
-
+    line-height: 1.55;
 }
 
 input::placeholder,
-textarea::placeholder{
-
-    color:#5e626d;
-
+textarea::placeholder {
+    color: #5e626d;
 }
 
 input:focus,
-textarea:focus{
-
+textarea:focus {
     border-color:
         rgba(124,92,255,.65);
 
     box-shadow:
         0 0 0 3px
         rgba(124,92,255,.08);
-
 }
 
 
@@ -870,27 +684,21 @@ textarea:focus{
    OPTIONS
 ===================================================== */
 
-.options{
-
-    display:grid;
+.options {
+    display: grid;
 
     grid-template-columns:
-        repeat(
-            2,
-            minmax(0,1fr)
-        );
+        repeat(2, minmax(0, 1fr));
 
-    gap:9px;
-
+    gap: 9px;
 }
 
-.option{
+.option {
+    min-height: 61px;
 
-    min-height:61px;
+    padding: 11px;
 
-    padding:11px;
-
-    border-radius:15px;
+    border-radius: 15px;
 
     border:
         1px solid
@@ -902,27 +710,21 @@ textarea:focus{
     color:
         var(--secondary);
 
-    font-size:11px;
+    font-size: 11px;
+    font-weight: 700;
 
-    font-weight:700;
-
-    text-align:left;
+    text-align: left;
 
     transition:
         transform .15s;
-
 }
 
-.option:active{
-
-    transform:
-        scale(.97);
-
+.option:active {
+    transform: scale(.97);
 }
 
-.option.selected{
-
-    color:#fff;
+.option.selected {
+    color: #fff;
 
     border-color:
         rgba(124,92,255,.65);
@@ -933,36 +735,128 @@ textarea:focus{
             rgba(124,92,255,.20),
             rgba(124,92,255,.08)
         );
-
 }
 
-.option-icon{
+.option-icon {
+    display: block;
 
-    display:block;
+    font-size: 17px;
 
-    font-size:17px;
-
-    margin-bottom:5px;
-
+    margin-bottom: 5px;
 }
 
-.option-description{
+.option-description {
+    display: block;
 
-    display:block;
+    color: var(--muted);
 
-    color:var(--muted);
+    font-size: 8px;
 
-    font-size:8px;
-
-    margin-top:4px;
-
+    margin-top: 4px;
 }
 
-.option.selected
-.option-description{
+.option.selected .option-description {
+    color: #bfb3ff;
+}
 
-    color:#bfb3ff;
 
+/* =====================================================
+   PHOTO UPLOAD
+===================================================== */
+
+.upload-box {
+    width: 100%;
+
+    min-height: 190px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    border-radius: 20px;
+
+    border:
+        1px dashed
+        rgba(124,92,255,.55);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(124,92,255,.09),
+            rgba(255,255,255,.025)
+        );
+
+    text-align: center;
+
+    transition: .15s;
+
+    position: relative;
+    overflow: hidden;
+}
+
+.upload-box:active {
+    transform: scale(.985);
+}
+
+.upload-icon {
+    width: 54px;
+    height: 54px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 17px;
+
+    background:
+        rgba(124,92,255,.15);
+
+    font-size: 25px;
+
+    margin-bottom: 12px;
+}
+
+.upload-title {
+    font-size: 14px;
+    font-weight: 850;
+
+    margin-bottom: 5px;
+}
+
+.upload-description {
+    color: var(--muted);
+
+    font-size: 10px;
+
+    line-height: 1.4;
+}
+
+.upload-input {
+    display: none;
+}
+
+.photo-preview {
+    display: none;
+
+    width: 100%;
+
+    max-height: 240px;
+
+    object-fit: contain;
+
+    border-radius: 16px;
+}
+
+.photo-preview.visible {
+    display: block;
+}
+
+.upload-box.has-photo {
+    padding: 10px;
+    min-height: 190px;
 }
 
 
@@ -970,19 +864,16 @@ textarea:focus{
    BUTTONS
 ===================================================== */
 
-.step-actions{
-
-    margin-top:18px;
-
+.step-actions {
+    margin-top: 18px;
 }
 
-.primary-button{
+.primary-button {
+    width: 100%;
 
-    width:100%;
+    min-height: 54px;
 
-    min-height:54px;
-
-    border-radius:17px;
+    border-radius: 17px;
 
     background:
         linear-gradient(
@@ -991,34 +882,28 @@ textarea:focus{
             #9a7dff
         );
 
-    color:#fff;
+    color: #fff;
 
-    font-size:14px;
-
-    font-weight:850;
+    font-size: 14px;
+    font-weight: 850;
 
     box-shadow:
         0 12px 35px
         rgba(124,92,255,.25);
-
 }
 
-.primary-button:active{
-
-    transform:
-        scale(.985);
-
+.primary-button:active {
+    transform: scale(.985);
 }
 
-.secondary-button{
+.secondary-button {
+    width: 100%;
 
-    width:100%;
+    min-height: 50px;
 
-    min-height:50px;
+    margin-top: 9px;
 
-    margin-top:9px;
-
-    border-radius:15px;
+    border-radius: 15px;
 
     border:
         1px solid
@@ -1027,19 +912,14 @@ textarea:focus{
     background:
         var(--surface);
 
-    color:#fff;
+    color: #fff;
 
-    font-size:13px;
-
-    font-weight:750;
-
+    font-size: 13px;
+    font-weight: 750;
 }
 
-.secondary-button:active{
-
-    transform:
-        scale(.985);
-
+.secondary-button:active {
+    transform: scale(.985);
 }
 
 
@@ -1047,57 +927,45 @@ textarea:focus{
    RESULT
 ===================================================== */
 
-.result-heading{
-
+.result-heading {
     margin:
-        4px 2px
-        18px;
-
+        4px 2px 18px;
 }
 
-.result-heading h2{
+.result-heading h2 {
+    font-size: 25px;
 
-    font-size:25px;
+    letter-spacing: -.8px;
 
-    letter-spacing:-.8px;
-
-    margin-bottom:6px;
-
+    margin-bottom: 6px;
 }
 
-.result-heading p{
+.result-heading p {
+    color: var(--secondary);
 
-    color:var(--secondary);
+    font-size: 12px;
 
-    font-size:12px;
-
-    line-height:1.5;
-
+    line-height: 1.5;
 }
 
-.prompt-card{
+.prompt-card {
+    overflow: hidden;
 
-    overflow:hidden;
-
-    border-radius:20px;
+    border-radius: 20px;
 
     border:
         1px solid
         var(--border);
 
-    background:#0d0f14;
-
+    background: #0d0f14;
 }
 
-.prompt-card-header{
+.prompt-card-header {
+    min-height: 50px;
 
-    min-height:50px;
-
-    display:flex;
-
-    align-items:center;
-
-    justify-content:space-between;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 
     padding:
         0 13px;
@@ -1105,27 +973,22 @@ textarea:focus{
     border-bottom:
         1px solid
         var(--border);
-
 }
 
-.prompt-card-title{
+.prompt-card-title {
+    font-size: 10px;
+    font-weight: 850;
 
-    font-size:10px;
-
-    font-weight:850;
-
-    letter-spacing:.6px;
-
+    letter-spacing: .6px;
 }
 
-.copy-small{
-
-    min-height:34px;
+.copy-small {
+    min-height: 34px;
 
     padding:
         0 11px;
 
-    border-radius:10px;
+    border-radius: 10px;
 
     border:
         1px solid
@@ -1134,67 +997,54 @@ textarea:focus{
     background:
         rgba(124,92,255,.10);
 
-    color:#cfc5ff;
+    color: #cfc5ff;
 
-    font-size:10px;
-
-    font-weight:800;
-
+    font-size: 10px;
+    font-weight: 800;
 }
 
-.prompt-content{
+.prompt-content {
+    padding: 16px;
 
-    padding:16px;
+    color: #d6d8e0;
 
-    color:#d6d8e0;
+    font-size: 12px;
 
-    font-size:12px;
+    line-height: 1.7;
 
-    line-height:1.7;
+    white-space: pre-wrap;
 
-    white-space:pre-wrap;
+    word-break: break-word;
 
-    word-break:break-word;
+    max-height: 58dvh;
 
-    max-height:58dvh;
+    overflow-y: auto;
 
-    overflow-y:auto;
-
-    -webkit-overflow-scrolling:touch;
-
+    -webkit-overflow-scrolling: touch;
 }
 
-.stats{
-
-    display:grid;
+.stats {
+    display: grid;
 
     grid-template-columns:
-        repeat(
-            3,
-            minmax(0,1fr)
-        );
+        repeat(3, minmax(0, 1fr));
 
-    gap:7px;
+    gap: 7px;
 
     margin:
-        10px 0
-        13px;
-
+        10px 0 13px;
 }
 
-.stat{
+.stat {
+    min-height: 67px;
 
-    min-height:67px;
+    display: flex;
+    flex-direction: column;
 
-    display:flex;
+    align-items: center;
+    justify-content: center;
 
-    flex-direction:column;
-
-    align-items:center;
-
-    justify-content:center;
-
-    border-radius:14px;
+    border-radius: 14px;
 
     border:
         1px solid
@@ -1202,27 +1052,21 @@ textarea:focus{
 
     background:
         var(--surface);
-
 }
 
-.stat strong{
-
-    font-size:14px;
-
-    margin-bottom:3px;
-
+.stat strong {
+    font-size: 14px;
+    margin-bottom: 3px;
 }
 
-.stat span{
+.stat span {
+    color: var(--muted);
 
-    color:var(--muted);
+    font-size: 8px;
 
-    font-size:8px;
+    font-weight: 700;
 
-    font-weight:700;
-
-    letter-spacing:.4px;
-
+    letter-spacing: .4px;
 }
 
 
@@ -1230,11 +1074,10 @@ textarea:focus{
    TOAST
 ===================================================== */
 
-.toast{
+.toast {
+    position: fixed;
 
-    position:fixed;
-
-    left:50%;
+    left: 50%;
 
     bottom:
         calc(
@@ -1243,12 +1086,9 @@ textarea:focus{
         );
 
     transform:
-        translate(
-            -50%,
-            90px
-        );
+        translate(-50%, 90px);
 
-    z-index:1000;
+    z-index: 1000;
 
     max-width:
         calc(
@@ -1258,9 +1098,9 @@ textarea:focus{
     padding:
         12px 16px;
 
-    border-radius:14px;
+    border-radius: 14px;
 
-    background:#1a1c25;
+    background: #1a1c25;
 
     border:
         1px solid
@@ -1270,26 +1110,19 @@ textarea:focus{
         0 15px 45px
         rgba(0,0,0,.4);
 
-    font-size:11px;
+    font-size: 11px;
+    font-weight: 700;
 
-    font-weight:700;
+    opacity: 0;
 
-    opacity:0;
-
-    transition:.25s;
-
+    transition: .25s;
 }
 
-.toast.show{
-
+.toast.show {
     transform:
-        translate(
-            -50%,
-            0
-        );
+        translate(-50%, 0);
 
-    opacity:1;
-
+    opacity: 1;
 }
 
 
@@ -1297,18 +1130,15 @@ textarea:focus{
    DESKTOP
 ===================================================== */
 
-@media(min-width:700px){
+@media (min-width: 700px) {
 
-    body{
-
+    body {
         padding:
             30px 0;
-
     }
 
-    .app{
-
-        min-height:auto;
+    .app {
+        min-height: auto;
 
         padding:
             20px
@@ -1319,7 +1149,7 @@ textarea:focus{
             1px solid
             rgba(255,255,255,.05);
 
-        border-radius:30px;
+        border-radius: 30px;
 
         background:
             rgba(7,8,12,.88);
@@ -1327,35 +1157,21 @@ textarea:focus{
         box-shadow:
             0 30px 100px
             rgba(0,0,0,.35);
-
     }
 
-    .category-grid{
-
+    .category-grid {
         grid-template-columns:
-            repeat(
-                3,
-                minmax(0,1fr)
-            );
-
+            repeat(3, minmax(0, 1fr));
     }
 
-    .options{
-
+    .options {
         grid-template-columns:
-            repeat(
-                3,
-                minmax(0,1fr
-            );
-
+            repeat(3, minmax(0, 1fr));
     }
 
-    .question-area{
-
-        min-height:300px;
-
+    .question-area {
+        min-height: 300px;
     }
-
 }
 
 
@@ -1363,44 +1179,30 @@ textarea:focus{
    SMALL PHONES
 ===================================================== */
 
-@media(max-width:350px){
+@media (max-width: 350px) {
 
-    .app{
-
-        padding-left:13px;
-
-        padding-right:13px;
-
+    .app {
+        padding-left: 13px;
+        padding-right: 13px;
     }
 
-    .category-grid{
-
-        gap:7px;
-
+    .category-grid {
+        gap: 7px;
     }
 
-    .category-card{
-
-        padding:13px;
-
-        min-height:138px;
-
+    .category-card {
+        padding: 13px;
+        min-height: 138px;
     }
 
-    .options{
-
-        gap:6px;
-
+    .options {
+        gap: 6px;
     }
 
-    .option{
-
-        padding:9px;
-
-        font-size:10px;
-
+    .option {
+        padding: 9px;
+        font-size: 10px;
     }
-
 }
 
 
@@ -1408,41 +1210,27 @@ textarea:focus{
    LANDSCAPE PHONE
 ===================================================== */
 
-@media(
-    max-height:500px
-) and (
-    orientation:landscape
-){
+@media (max-height: 500px) and (orientation: landscape) {
 
-    .hero{
-
-        padding-top:8px;
-
-        padding-bottom:15px;
-
+    .hero {
+        padding-top: 8px;
+        padding-bottom: 15px;
     }
 
-    .question-area{
-
-        min-height:180px;
-
+    .question-area {
+        min-height: 180px;
     }
 
-    textarea{
-
-        min-height:100px;
-
+    textarea {
+        min-height: 100px;
     }
-
 }
 
 </style>
-
 </head>
 
 
 <body>
-
 
 <div class="app">
 
@@ -1473,9 +1261,8 @@ textarea:focus{
 
     </div>
 
-
     <div class="version">
-        v1.5.0
+        v1.6.0
     </div>
 
 </header>
@@ -1489,32 +1276,24 @@ textarea:focus{
 id="homeScreen"
 class="screen active">
 
-
 <section class="hero">
 
     <div class="hero-badge">
         ✨ PROMPT ENGINE
     </div>
 
-
     <h1>
-
         Crea prompt<br>
-
         <span class="gradient">
             potentissimi.
         </span>
-
     </h1>
 
-
     <p>
-
         Una domanda alla volta.
         Rispondi semplicemente alle domande:
         PromptForge costruirà automaticamente
         un prompt professionale pronto per Gemini.
-
     </p>
 
 </section>
@@ -1527,7 +1306,7 @@ class="screen active">
     </div>
 
     <div class="section-count">
-        6 categorie
+        7 categorie
     </div>
 
 </div>
@@ -1656,6 +1435,26 @@ onclick="openCategory('custom')">
 </button>
 
 
+<button
+class="category-card"
+style="--category-color:#b06cff"
+onclick="openCategory('enhance')">
+
+    <div class="category-icon">
+        🪄
+    </div>
+
+    <div class="category-name">
+        Migliora foto
+    </div>
+
+    <div class="category-description">
+        Carica una foto e crea il prompt per migliorarla.
+    </div>
+
+</button>
+
+
 </section>
 
 </main>
@@ -1671,7 +1470,6 @@ class="screen">
 
 
 <div class="screen-top">
-
 
 <button
 class="back-button"
@@ -1695,12 +1493,10 @@ aria-label="Torna alla home">
 
 </div>
 
-
 </div>
 
 
 <div class="progress-wrapper">
-
 
 <div class="progress-info">
 
@@ -1724,19 +1520,15 @@ aria-label="Torna alla home">
 
 </div>
 
-
 </div>
 
 
 <div class="step-header">
 
-
 <div
 id="stepNumber"
 class="step-number">
-
     STEP 1
-
 </div>
 
 
@@ -1751,7 +1543,6 @@ id="stepDescription"
 class="step-description">
 </p>
 
-
 </div>
 
 
@@ -1763,7 +1554,6 @@ class="question-area">
 
 <div class="step-actions">
 
-
 <button
 id="nextButton"
 class="primary-button"
@@ -1773,9 +1563,7 @@ onclick="nextStep()">
 
 </button>
 
-
 </div>
-
 
 </section>
 
@@ -1790,7 +1578,6 @@ class="screen">
 
 
 <div class="screen-top">
-
 
 <button
 class="back-button"
@@ -1814,7 +1601,6 @@ aria-label="Nuovo prompt">
 
 </div>
 
-
 </div>
 
 
@@ -1824,13 +1610,10 @@ aria-label="Nuovo prompt">
         Fatto. ✨
     </h2>
 
-
     <p>
-
         Il motore ha trasformato le tue risposte
         in un prompt strutturato e specifico
         per la categoria scelta.
-
     </p>
 
 </div>
@@ -1838,13 +1621,11 @@ aria-label="Nuovo prompt">
 
 <div class="prompt-card">
 
-
 <div class="prompt-card-header">
 
     <span class="prompt-card-title">
         GEMINI PROMPT
     </span>
-
 
     <button
     class="copy-small"
@@ -1862,12 +1643,10 @@ id="generatedPrompt"
 class="prompt-content">
 </div>
 
-
 </div>
 
 
 <div class="stats">
-
 
 <div class="stat">
 
@@ -1906,7 +1685,6 @@ class="prompt-content">
     </span>
 
 </div>
-
 
 </div>
 
@@ -1953,39 +1731,31 @@ class="toast">
 <script>
 
 /* =====================================================
-   PROMPTFORGE V1.5.0
+   PROMPTFORGE V1.6.0
    APK READY
 ===================================================== */
 
-
-let currentCategory="";
-
-let currentStep=0;
-
-let generatedPrompt="";
-
-let answers={};
-
-let isEditing=false;
+let currentCategory = "";
+let currentStep = 0;
+let generatedPrompt = "";
+let answers = {};
+let uploadedPhotoData = "";
+let isEditing = false;
 
 
 /* =====================================================
    CATEGORY NAMES
 ===================================================== */
 
-const categories={
+const categories = {
 
-    images:"Immagini",
-
-    logos:"Loghi",
-
-    social:"Social",
-
-    web:"Siti Web",
-
-    products:"Prodotti",
-
-    custom:"Personalizzato"
+    images: "Immagini",
+    logos: "Loghi",
+    social: "Social",
+    web: "Siti Web",
+    products: "Prodotti",
+    custom: "Personalizzato",
+    enhance: "Migliora foto"
 
 };
 
@@ -1994,142 +1764,112 @@ const categories={
    WIZARD DATA
 ===================================================== */
 
-const wizardData={
+const wizardData = {
 
 
 /* =====================================================
    IMMAGINI
 ===================================================== */
 
-images:[
+images: [
 
 {
-key:"subject",
-title:"Cosa vuoi creare?",
-description:"Descrivi con le tue parole il soggetto principale.",
-type:"textarea",
+key: "subject",
+title: "Cosa vuoi creare?",
+description:
+"Descrivi con le tue parole il soggetto principale.",
+type: "textarea",
 placeholder:
 "Es. una Lamborghini nera davanti a un grattacielo moderno..."
 },
 
 {
-key:"style",
-title:"Che stile vuoi?",
-description:"Scegli la direzione visiva.",
-type:"options",
-options:[
+key: "style",
+title: "Che stile vuoi?",
+description:
+"Scegli la direzione visiva.",
+type: "options",
+options: [
 
-["📸","Fotorealistico",
-"fotorealismo professionale"],
-
-["🎬","Cinematic",
-"stile cinematografico"],
-
-["💎","Luxury",
-"stile luxury premium"],
-
-["🎨","Artistico",
-"stile artistico creativo"],
-
-["🤖","Futuristico",
-"stile futuristico high-tech"],
-
-["◻️","Minimal",
-"stile minimalista"]
+["📸","Fotorealistico","fotorealismo professionale"],
+["🎬","Cinematic","stile cinematografico"],
+["💎","Luxury","stile luxury premium"],
+["🎨","Artistico","stile artistico creativo"],
+["🤖","Futuristico","stile futuristico high-tech"],
+["◻️","Minimal","stile minimalista"]
 
 ]
 },
 
 {
-key:"environment",
-title:"Dove deve essere?",
-description:"Descrivi il luogo, lo sfondo o l'ambiente.",
-type:"textarea",
+key: "environment",
+title: "Dove deve essere?",
+description:
+"Descrivi il luogo, lo sfondo o l'ambiente.",
+type: "textarea",
 placeholder:
 "Es. davanti a un grattacielo moderno di notte..."
 },
 
 {
-key:"camera",
-title:"Come deve essere inquadrata?",
-description:"Scegli la prospettiva.",
-type:"options",
-options:[
+key: "camera",
+title: "Come deve essere inquadrata?",
+description:
+"Scegli la prospettiva.",
+type: "options",
+options: [
 
-["📷","Frontale",
-"inquadratura frontale"],
-
-["🔍","Close-up",
-"inquadratura ravvicinata"],
-
-["⬇️","Dall'alto",
-"ripresa dall'alto"],
-
-["↔️","Laterale",
-"inquadratura laterale"],
-
-["🌐","Grandangolare",
-"prospettiva grandangolare"],
-
-["🎥","Dinamica",
-"inquadratura cinematografica dinamica"]
+["📷","Frontale","inquadratura frontale"],
+["🔍","Close-up","inquadratura ravvicinata"],
+["⬇️","Dall'alto","ripresa dall'alto"],
+["↔️","Laterale","inquadratura laterale"],
+["🌐","Grandangolare","prospettiva grandangolare"],
+["🎥","Dinamica","inquadratura cinematografica dinamica"]
 
 ]
 },
 
 {
-key:"lighting",
-title:"Come deve essere la luce?",
-description:"Scegli l'illuminazione.",
-type:"options",
-options:[
+key: "lighting",
+title: "Come deve essere la luce?",
+description:
+"Scegli l'illuminazione.",
+type: "options",
+options: [
 
-["💡","Studio",
-"luce da studio professionale"],
-
-["🎬","Cinematic",
-"luce cinematografica"],
-
-["☀️","Naturale",
-"luce naturale morbida"],
-
-["💜","Neon",
-"illuminazione neon"],
-
-["🔥","Drammatica",
-"luce ad alto contrasto"],
-
-["🌅","Golden Hour",
-"luce calda golden hour"]
+["💡","Studio","luce da studio professionale"],
+["🎬","Cinematic","luce cinematografica"],
+["☀️","Naturale","luce naturale morbida"],
+["💜","Neon","illuminazione neon"],
+["🔥","Drammatica","luce ad alto contrasto"],
+["🌅","Golden Hour","luce calda golden hour"]
 
 ]
 },
 
 {
-key:"format",
-title:"Quale formato vuoi?",
-description:"Scegli il rapporto dell'immagine.",
-type:"options",
-options:[
+key: "format",
+title: "Quale formato vuoi?",
+description:
+"Scegli il rapporto dell'immagine.",
+type: "options",
+options: [
 
 ["⬜","1:1","1:1"],
-
 ["📱","4:5","4:5"],
-
 ["📲","9:16","9:16"],
-
 ["🖥️","16:9","16:9"]
 
 ]
 },
 
 {
-key:"extra",
-title:"C'è altro?",
+key: "extra",
+title: "C'è altro?",
 description:
 "Puoi aggiungere dettagli extra oppure saltare.",
-type:"textarea",
-optional:true,
+type: "textarea",
+optional: true,
 placeholder:
 "Facoltativo: colori, dettagli, atmosfera, testo..."
 }
@@ -2141,146 +1881,115 @@ placeholder:
    LOGHI
 ===================================================== */
 
-logos:[
+logos: [
 
 {
-key:"brand",
-title:"Qual è il nome del brand?",
-description:"Scrivi il nome esatto.",
-type:"input",
-placeholder:"Es. Vertex Web"
+key: "brand",
+title: "Qual è il nome del brand?",
+description:
+"Scrivi il nome esatto.",
+type: "input",
+placeholder:
+"Es. Vertex Web"
 },
 
 {
-key:"sector",
-title:"Di cosa si occupa?",
-description:"Descrivi il settore.",
-type:"input",
+key: "sector",
+title: "Di cosa si occupa?",
+description:
+"Descrivi il settore.",
+type: "input",
 placeholder:
 "Es. web design e sviluppo"
 },
 
 {
-key:"concept",
-title:"Cosa deve rappresentare?",
-description:"Descrivi simbolo o concetto.",
-type:"textarea",
+key: "concept",
+title: "Cosa deve rappresentare?",
+description:
+"Descrivi simbolo o concetto.",
+type: "textarea",
 placeholder:
 "Es. una corona che rappresenta qualità e autorevolezza..."
 },
 
 {
-key:"style",
-title:"Che stile vuoi?",
-description:"Scegli lo stile del logo.",
-type:"options",
-options:[
+key: "style",
+title: "Che stile vuoi?",
+description:
+"Scegli lo stile del logo.",
+type: "options",
+options: [
 
-["◻️","Minimal",
-"minimalista e pulito"],
-
-["💎","Luxury",
-"premium e sofisticato"],
-
-["⚡","Modern",
-"moderno e dinamico"],
-
-["🎨","Creative",
-"creativo e originale"],
-
-["🏢","Corporate",
-"professionale corporate"],
-
-["🖌️","Hand-drawn",
-"artigianale hand-drawn"]
+["◻️","Minimal","minimalista e pulito"],
+["💎","Luxury","premium e sofisticato"],
+["⚡","Modern","moderno e dinamico"],
+["🎨","Creative","creativo e originale"],
+["🏢","Corporate","professionale corporate"],
+["🖌️","Hand-drawn","artigianale hand-drawn"]
 
 ]
 },
 
 {
-key:"colors",
-title:"Quali colori vuoi?",
-description:"Scegli la direzione cromatica.",
-type:"options",
-options:[
+key: "colors",
+title: "Quali colori vuoi?",
+description:
+"Scegli la direzione cromatica.",
+type: "options",
+options: [
 
-["⚫","Nero / Bianco",
-"palette nera e bianca"],
-
-["💜","Viola",
-"palette viola"],
-
-["🔵","Blu",
-"palette blu professionale"],
-
-["🔴","Rosso",
-"palette rossa"],
-
-["🟢","Verde",
-"palette verde"],
-
-["🌈","Personalizzato",
-"palette personalizzata"]
+["⚫","Nero / Bianco","palette nera e bianca"],
+["💜","Viola","palette viola"],
+["🔵","Blu","palette blu professionale"],
+["🔴","Rosso","palette rossa"],
+["🟢","Verde","palette verde"],
+["🌈","Personalizzato","palette personalizzata"]
 
 ]
 },
 
 {
-key:"typography",
-title:"Che tipografia vuoi?",
-description:"Scegli il carattere generale.",
-type:"options",
-options:[
+key: "typography",
+title: "Che tipografia vuoi?",
+description:
+"Scegli il carattere generale.",
+type: "options",
+options: [
 
-["Aa","Sans Serif",
-"tipografia sans serif"],
-
-["Aa","Serif",
-"tipografia serif"],
-
-["Aa","Bold",
-"tipografia bold"],
-
-["Aa","Script",
-"tipografia script"],
-
-["Aa","Custom",
-"tipografia personalizzata"]
+["Aa","Sans Serif","tipografia sans serif"],
+["Aa","Serif","tipografia serif"],
+["Aa","Bold","tipografia bold"],
+["Aa","Script","tipografia script"],
+["Aa","Custom","tipografia personalizzata"]
 
 ]
 },
 
 {
-key:"usage",
-title:"Dove verrà utilizzato?",
-description:"Scegli l'utilizzo principale.",
-type:"options",
-options:[
+key: "usage",
+title: "Dove verrà utilizzato?",
+description:
+"Scegli l'utilizzo principale.",
+type: "options",
+options: [
 
-["🌐","Web",
-"siti e applicazioni"],
-
-["📱","Social",
-"social media"],
-
-["👕","Merch",
-"abbigliamento"],
-
-["🖨️","Print",
-"stampa"],
-
-["📦","Tutto",
-"utilizzo multipiattaforma"]
+["🌐","Web","siti e applicazioni"],
+["📱","Social","social media"],
+["👕","Merch","abbigliamento"],
+["🖨️","Print","stampa"],
+["📦","Tutto","utilizzo multipiattaforma"]
 
 ]
 },
 
 {
-key:"extra",
-title:"C'è altro?",
-description:"Facoltativo.",
-type:"textarea",
-optional:true,
+key: "extra",
+title: "C'è altro?",
+description:
+"Facoltativo.",
+type: "textarea",
+optional: true,
 placeholder:
 "Eventuali richieste aggiuntive..."
 }
@@ -2292,136 +2001,116 @@ placeholder:
    SOCIAL
 ===================================================== */
 
-social:[
+social: [
 
 {
-key:"platform",
-title:"Per quale piattaforma?",
-description:"Dove pubblicherai il contenuto?",
-type:"options",
-options:[
+key: "platform",
+title: "Per quale piattaforma?",
+description:
+"Dove pubblicherai il contenuto?",
+type: "options",
+options: [
 
 ["📸","Instagram","Instagram"],
-
 ["🎵","TikTok","TikTok"],
-
 ["▶️","YouTube","YouTube"],
-
 ["💼","LinkedIn","LinkedIn"],
-
 ["𝕏","X","X"],
-
 ["📱","Multi","più piattaforme"]
 
 ]
 },
 
 {
-key:"type",
-title:"Che contenuto vuoi creare?",
-description:"Scegli il tipo.",
-type:"options",
-options:[
+key: "type",
+title: "Che contenuto vuoi creare?",
+description:
+"Scegli il tipo.",
+type: "options",
+options: [
 
 ["🖼️","Post","post social"],
-
 ["📲","Story","story verticale"],
-
 ["🎬","Reel Cover","cover Reel"],
-
-["📢","Advertisement",
-"creatività pubblicitaria"],
-
-["🏷️","Promozione",
-"contenuto promozionale"],
-
-["🎨","Creativo",
-"contenuto creativo"]
+["📢","Advertisement","creatività pubblicitaria"],
+["🏷️","Promozione","contenuto promozionale"],
+["🎨","Creativo","contenuto creativo"]
 
 ]
 },
 
 {
-key:"subject",
-title:"Cosa deve comunicare?",
-description:"Descrivi il contenuto.",
-type:"textarea",
+key: "subject",
+title: "Cosa deve comunicare?",
+description:
+"Descrivi il contenuto.",
+type: "textarea",
 placeholder:
 "Es. lancio di un nuovo servizio..."
 },
 
 {
-key:"target",
-title:"A chi è rivolto?",
-description:"Descrivi il pubblico.",
-type:"input",
+key: "target",
+title: "A chi è rivolto?",
+description:
+"Descrivi il pubblico.",
+type: "input",
 placeholder:
 "Es. giovani imprenditori..."
 },
 
 {
-key:"style",
-title:"Che stile vuoi?",
-description:"Scegli lo stile.",
-type:"options",
-options:[
+key: "style",
+title: "Che stile vuoi?",
+description:
+"Scegli lo stile.",
+type: "options",
+options: [
 
-["✨","Premium",
-"premium professionale"],
-
-["🔥","Energetico",
-"dinamico"],
-
-["◻️","Minimal",
-"minimalista"],
-
-["🎨","Creative",
-"creativo"],
-
-["🌑","Dark",
-"dark moderno"],
-
-["📸","Realistic",
-"fotorealistico"]
+["✨","Premium","premium professionale"],
+["🔥","Energetico","dinamico"],
+["◻️","Minimal","minimalista"],
+["🎨","Creative","creativo"],
+["🌑","Dark","dark moderno"],
+["📸","Realistic","fotorealistico"]
 
 ]
 },
 
 {
-key:"format",
-title:"Quale formato?",
-description:"Scegli il formato.",
-type:"options",
-options:[
+key: "format",
+title: "Quale formato?",
+description:
+"Scegli il formato.",
+type: "options",
+options: [
 
 ["⬜","1:1","1:1"],
-
 ["📱","4:5","4:5"],
-
 ["📲","9:16","9:16"],
-
 ["🖥️","16:9","16:9"]
 
 ]
 },
 
 {
-key:"text",
-title:"Deve esserci del testo?",
+key: "text",
+title: "Deve esserci del testo?",
 description:
 "Facoltativo: inserisci il testo esatto.",
-type:"textarea",
-optional:true,
+type: "textarea",
+optional: true,
 placeholder:
 "Es. NUOVO SERVIZIO — Scopri di più"
 },
 
 {
-key:"extra",
-title:"C'è altro?",
-description:"Facoltativo.",
-type:"textarea",
-optional:true,
+key: "extra",
+title: "C'è altro?",
+description:
+"Facoltativo.",
+type: "textarea",
+optional: true,
 placeholder:
 "Eventuali dettagli..."
 }
@@ -2430,120 +2119,104 @@ placeholder:
 
 
 /* =====================================================
-   SITI WEB
+   WEB
 ===================================================== */
 
-web:[
+web: [
 
 {
-key:"type",
-title:"Che sito vuoi creare?",
-description:"Scegli il tipo di progetto.",
-type:"options",
-options:[
+key: "type",
+title: "Che sito vuoi creare?",
+description:
+"Scegli il tipo di progetto.",
+type: "options",
+options: [
 
-["🏢","Business",
-"sito aziendale"],
-
-["🛒","E-commerce",
-"negozio online"],
-
-["👤","Portfolio",
-"portfolio personale"],
-
-["🍽️","Ristorante",
-"sito ristorante"],
-
-["🚀","Landing",
-"landing page"],
-
-["📱","Web App",
-"applicazione web"]
+["🏢","Business","sito aziendale"],
+["🛒","E-commerce","negozio online"],
+["👤","Portfolio","portfolio personale"],
+["🍽️","Ristorante","sito ristorante"],
+["🚀","Landing","landing page"],
+["📱","Web App","applicazione web"]
 
 ]
 },
 
 {
-key:"name",
-title:"Come si chiama?",
-description:"Nome del progetto.",
-type:"input",
+key: "name",
+title: "Come si chiama?",
+description:
+"Nome del progetto.",
+type: "input",
 placeholder:
 "Es. Vertex Web"
 },
 
 {
-key:"sector",
-title:"Qual è il settore?",
+key: "sector",
+title: "Qual è il settore?",
 description:
 "Descrivi attività e pubblico.",
-type:"input",
+type: "input",
 placeholder:
 "Es. agenzia web"
 },
 
 {
-key:"style",
-title:"Che stile deve avere?",
+key: "style",
+title: "Che stile deve avere?",
 description:
 "Scegli la direzione estetica.",
-type:"options",
-options:[
+type: "options",
+options: [
 
-["🌑","Dark",
-"dark moderno"],
-
-["☀️","Light",
-"chiaro minimal"],
-
-["💎","Luxury",
-"premium"],
-
-["⚡","Tech",
-"tecnologico"],
-
-["◻️","Minimal",
-"minimalista"],
-
-["🎨","Creative",
-"creativo"]
+["🌑","Dark","dark moderno"],
+["☀️","Light","chiaro minimal"],
+["💎","Luxury","premium"],
+["⚡","Tech","tecnologico"],
+["◻️","Minimal","minimalista"],
+["🎨","Creative","creativo"]
 
 ]
 },
 
 {
-key:"colors",
-title:"Quali colori vuoi?",
-description:"Inserisci la palette.",
-type:"input",
+key: "colors",
+title: "Quali colori vuoi?",
+description:
+"Inserisci la palette.",
+type: "input",
 placeholder:
 "Es. nero, bianco e viola"
 },
 
 {
-key:"pages",
-title:"Quali pagine deve avere?",
-description:"Elenca le pagine.",
-type:"textarea",
+key: "pages",
+title: "Quali pagine deve avere?",
+description:
+"Elenca le pagine.",
+type: "textarea",
 placeholder:
 "Es. Home, Servizi, Portfolio, Contatti..."
 },
 
 {
-key:"features",
-title:"Quali funzionalità servono?",
-description:"Descrivi le funzioni.",
-type:"textarea",
+key: "features",
+title: "Quali funzionalità servono?",
+description:
+"Descrivi le funzioni.",
+type: "textarea",
 placeholder:
 "Es. menu mobile, form, animazioni, galleria..."
 },
 
 {
-key:"extra",
-title:"C'è altro?",
-description:"Facoltativo.",
-type:"textarea",
-optional:true,
+key: "extra",
+title: "C'è altro?",
+description:
+"Facoltativo.",
+type: "textarea",
+optional: true,
 placeholder:
 "Eventuali richieste aggiuntive..."
 }
@@ -2555,154 +2228,120 @@ placeholder:
    PRODOTTI
 ===================================================== */
 
-products:[
+products: [
 
 {
-key:"product",
-title:"Quale prodotto vuoi mostrare?",
-description:"Descrivilo nel dettaglio.",
-type:"textarea",
+key: "product",
+title: "Quale prodotto vuoi mostrare?",
+description:
+"Descrivilo nel dettaglio.",
+type: "textarea",
 placeholder:
 "Es. una sneaker bianca e nera..."
 },
 
 {
-key:"materials",
-title:"Materiali e colori?",
+key: "materials",
+title: "Materiali e colori?",
 description:
 "Descrivi materiali, texture e colori.",
-type:"textarea",
+type: "textarea",
 placeholder:
 "Es. pelle bianca, gomma nera..."
 },
 
 {
-key:"background",
-title:"Dove deve essere fotografato?",
-description:"Scegli lo sfondo.",
-type:"options",
-options:[
+key: "background",
+title: "Dove deve essere fotografato?",
+description:
+"Scegli lo sfondo.",
+type: "options",
+options: [
 
-["⬛","Studio nero",
-"studio fotografico nero"],
-
-["⬜","Studio bianco",
-"studio fotografico bianco"],
-
-["💎","Luxury",
-"ambiente luxury"],
-
-["🌆","Urban",
-"ambiente urbano"],
-
-["🌿","Natural",
-"ambiente naturale"],
-
-["🎨","Custom",
-"ambiente personalizzato"]
+["⬛","Studio nero","studio fotografico nero"],
+["⬜","Studio bianco","studio fotografico bianco"],
+["💎","Luxury","ambiente luxury"],
+["🌆","Urban","ambiente urbano"],
+["🌿","Natural","ambiente naturale"],
+["🎨","Custom","ambiente personalizzato"]
 
 ]
 },
 
 {
-key:"angle",
-title:"Da quale angolazione?",
-description:"Scegli la vista.",
-type:"options",
-options:[
+key: "angle",
+title: "Da quale angolazione?",
+description:
+"Scegli la vista.",
+type: "options",
+options: [
 
-["📷","Frontale",
-"vista frontale"],
-
-["↗️","Tre quarti",
-"vista tre quarti"],
-
-["⬇️","Dall'alto",
-"vista dall'alto"],
-
-["🔍","Close-up",
-"dettaglio ravvicinato"],
-
-["↔️","Laterale",
-"vista laterale"]
+["📷","Frontale","vista frontale"],
+["↗️","Tre quarti","vista tre quarti"],
+["⬇️","Dall'alto","vista dall'alto"],
+["🔍","Close-up","dettaglio ravvicinato"],
+["↔️","Laterale","vista laterale"]
 
 ]
 },
 
 {
-key:"lighting",
-title:"Come deve essere illuminato?",
-description:"Scegli la luce.",
-type:"options",
-options:[
+key: "lighting",
+title: "Come deve essere illuminato?",
+description:
+"Scegli la luce.",
+type: "options",
+options: [
 
-["💡","Studio",
-"illuminazione studio"],
-
-["🎬","Cinematic",
-"illuminazione cinematografica"],
-
-["☀️","Naturale",
-"luce naturale"],
-
-["💎","Luxury",
-"illuminazione luxury"],
-
-["🔥","Drammatica",
-"luce drammatica"]
+["💡","Studio","illuminazione studio"],
+["🎬","Cinematic","illuminazione cinematografica"],
+["☀️","Naturale","luce naturale"],
+["💎","Luxury","illuminazione luxury"],
+["🔥","Drammatica","luce drammatica"]
 
 ]
 },
 
 {
-key:"purpose",
-title:"A cosa serve la fotografia?",
-description:"Scegli l'utilizzo.",
-type:"options",
-options:[
+key: "purpose",
+title: "A cosa serve la fotografia?",
+description:
+"Scegli l'utilizzo.",
+type: "options",
+options: [
 
-["🛒","E-commerce",
-"e-commerce"],
-
-["📱","Social",
-"social"],
-
-["📢","Advertising",
-"advertising"],
-
-["📦","Catalogo",
-"catalogo"],
-
-["🌐","Website",
-"website"]
+["🛒","E-commerce","e-commerce"],
+["📱","Social","social"],
+["📢","Advertising","advertising"],
+["📦","Catalogo","catalogo"],
+["🌐","Website","website"]
 
 ]
 },
 
 {
-key:"format",
-title:"Quale formato?",
-description:"Scegli il formato.",
-type:"options",
-options:[
+key: "format",
+title: "Quale formato?",
+description:
+"Scegli il formato.",
+type: "options",
+options: [
 
 ["⬜","1:1","1:1"],
-
 ["📱","4:5","4:5"],
-
 ["📲","9:16","9:16"],
-
 ["🖥️","16:9","16:9"]
 
 ]
 },
 
 {
-key:"extra",
-title:"C'è altro?",
-description:"Facoltativo.",
-type:"textarea",
-optional:true,
+key: "extra",
+title: "C'è altro?",
+description:
+"Facoltativo.",
+type: "textarea",
+optional: true,
 placeholder:
 "Eventuali dettagli..."
 }
@@ -2714,72 +2353,218 @@ placeholder:
    PERSONALIZZATO
 ===================================================== */
 
-custom:[
+custom: [
 
 {
-key:"goal",
-title:"Cosa vuoi ottenere?",
-description:"Descrivi il risultato finale.",
-type:"textarea",
+key: "goal",
+title: "Cosa vuoi ottenere?",
+description:
+"Descrivi il risultato finale.",
+type: "textarea",
 placeholder:
 "Es. creare un'immagine pubblicitaria futuristica..."
 },
 
 {
-key:"subject",
-title:"Qual è il soggetto?",
+key: "subject",
+title: "Qual è il soggetto?",
 description:
 "Descrivi ciò che deve essere presente.",
-type:"textarea",
+type: "textarea",
 placeholder:
 "Es. una persona davanti a una macchina..."
 },
 
 {
-key:"style",
-title:"Che stile vuoi?",
-description:"Descrivi lo stile.",
-type:"input",
+key: "style",
+title: "Che stile vuoi?",
+description:
+"Descrivi lo stile.",
+type: "input",
 placeholder:
 "Es. cinematic, realistico, luxury..."
 },
 
 {
-key:"details",
-title:"Quali dettagli sono importanti?",
+key: "details",
+title: "Quali dettagli sono importanti?",
 description:
 "Inserisci le caratteristiche principali.",
-type:"textarea",
+type: "textarea",
 placeholder:
 "Es. colori, materiali, atmosfera..."
 },
 
 {
-key:"format",
-title:"Quale formato vuoi?",
-description:"Scegli il formato.",
-type:"options",
-options:[
+key: "format",
+title: "Quale formato vuoi?",
+description:
+"Scegli il formato.",
+type: "options",
+options: [
 
 ["⬜","1:1","1:1"],
-
 ["📱","4:5","4:5"],
-
 ["📲","9:16","9:16"],
-
 ["🖥️","16:9","16:9"]
 
 ]
 },
 
 {
-key:"extra",
-title:"C'è altro?",
-description:"Facoltativo.",
-type:"textarea",
-optional:true,
+key: "extra",
+title: "C'è altro?",
+description:
+"Facoltativo.",
+type: "textarea",
+optional: true,
 placeholder:
 "Puoi lasciare vuoto questo campo."
+}
+
+],
+
+
+/* =====================================================
+   MIGLIORA FOTO
+===================================================== */
+
+enhance: [
+
+{
+key: "photo",
+title: "Carica la foto",
+description:
+"Seleziona la foto che vuoi migliorare. L'immagine verrà utilizzata come riferimento in Gemini.",
+type: "photo"
+},
+
+{
+key: "goal",
+title: "Cosa vuoi migliorare?",
+description:
+"Spiega qual è il risultato che vuoi ottenere.",
+type: "textarea",
+placeholder:
+"Es. voglio rendere questa foto più professionale, nitida e luminosa..."
+},
+
+{
+key: "quality",
+title: "Quanto vuoi migliorare la qualità?",
+description:
+"Scegli il livello di miglioramento.",
+type: "options",
+options: [
+
+["✨","Leggero","miglioramento naturale e discreto"],
+["⚡","Medio","miglioramento evidente ma realistico"],
+["🔥","Massimo","massima qualità e dettaglio possibile"]
+
+]
+},
+
+{
+key: "lighting",
+title: "Come vuoi migliorare la luce?",
+description:
+"Scegli il trattamento dell'illuminazione.",
+type: "options",
+options: [
+
+["☀️","Naturale","luce naturale e realistica"],
+["🎬","Cinematic","illuminazione cinematografica"],
+["💎","Premium","luce professionale da studio"],
+["🔥","Drammatica","contrasto e atmosfera più intensi"],
+["🌙","Morbida","luce morbida e uniforme"],
+["🚫","Non modificare","mantieni la luce originale"]
+
+]
+},
+
+{
+key: "colors",
+title: "Come vuoi i colori?",
+description:
+"Scegli come trattare colori, contrasto e tonalità.",
+type: "options",
+options: [
+
+["🎨","Naturali","colori realistici e fedeli"],
+["✨","Vivaci","colori più intensi ma controllati"],
+["🎬","Cinematic","color grading cinematografico"],
+["💎","Luxury","colori premium e sofisticati"],
+["◻️","Neutri","colori puliti e bilanciati"],
+["🚫","Originali","mantieni i colori originali"]
+
+]
+},
+
+{
+key: "details",
+title: "Cosa vuoi rendere più dettagliato?",
+description:
+"Scegli cosa deve essere migliorato maggiormente.",
+type: "options",
+options: [
+
+["🔍","Nitidezza","maggiore nitidezza e definizione"],
+["🧵","Texture","texture e micro-dettagli realistici"],
+["👤","Soggetti","dettagli naturali sui soggetti"],
+["📦","Prodotto","dettagli e materiali del prodotto"],
+["🌆","Sfondo","dettagli dello sfondo"],
+["✨","Tutto","miglioramento generale"]
+
+]
+},
+
+{
+key: "preserve",
+title: "Cosa deve rimanere identico?",
+description:
+"Indica cosa Gemini non deve modificare.",
+type: "textarea",
+placeholder:
+"Es. volto, identità della persona, prodotto, forma, logo, colori originali..."
+},
+
+{
+key: "remove",
+title: "C'è qualcosa da rimuovere?",
+description:
+"Facoltativo. Indica eventuali elementi indesiderati.",
+type: "textarea",
+optional: true,
+placeholder:
+"Es. macchie, oggetti sullo sfondo, persone, rumore..."
+},
+
+{
+key: "format",
+title: "Quale formato vuoi?",
+description:
+"Scegli il formato finale.",
+type: "options",
+options: [
+
+["⬜","1:1","1:1"],
+["📱","4:5","4:5"],
+["📲","9:16","9:16"],
+["🖥️","16:9","16:9"],
+["🔒","Originale","mantieni il rapporto originale"]
+
+]
+},
+
+{
+key: "extra",
+title: "C'è altro?",
+description:
+"Facoltativo. Puoi aggiungere qualsiasi altra richiesta.",
+type: "textarea",
+optional: true,
+placeholder:
+"Eventuali dettagli aggiuntivi..."
 }
 
 ]
@@ -2787,23 +2572,22 @@ placeholder:
 };
 
 
-/* =========================================================
+/* =====================================================
    OPEN CATEGORY
-========================================================= */
+===================================================== */
 
-function openCategory(category){
+function openCategory(category) {
 
-    currentCategory=category;
+    currentCategory = category;
+    currentStep = 0;
 
-    currentStep=0;
-
-    isEditing=false;
+    isEditing = false;
 
     resetAnswers();
 
     document.getElementById(
         "wizardCategory"
-    ).textContent=
+    ).textContent =
         categories[category];
 
     renderStep();
@@ -2813,166 +2597,326 @@ function openCategory(category){
     );
 
     pushHistory();
-
 }
 
 
-/* =========================================================
+/* =====================================================
    RENDER STEP
-========================================================= */
+===================================================== */
 
-function renderStep(){
+function renderStep() {
 
-    const steps=
+    const steps =
         wizardData[currentCategory];
 
-    const step=
+    const step =
         steps[currentStep];
 
-    const total=
+    const total =
         steps.length;
 
-    const number=
-        currentStep+1;
+    const number =
+        currentStep + 1;
 
 
     document.getElementById(
         "stepNumber"
-    ).textContent=
-        "STEP "+number;
+    ).textContent =
+        "STEP " + number;
 
 
     document.getElementById(
         "stepTitle"
-    ).textContent=
+    ).textContent =
         step.title;
 
 
     document.getElementById(
         "stepDescription"
-    ).textContent=
+    ).textContent =
         step.description;
 
 
     document.getElementById(
         "progressStep"
-    ).textContent=
-        number+" / "+total;
+    ).textContent =
+        number + " / " + total;
 
 
     document.getElementById(
         "progressBar"
-    ).style.width=
-        (number/total*100)+"%";
+    ).style.width =
+        (number / total * 100) + "%";
 
 
     document.getElementById(
         "nextButton"
-    ).textContent=
-        currentStep===total-1
+    ).textContent =
+        currentStep === total - 1
         ? "✨ Genera Prompt"
         : "Avanti →";
 
 
-    const area=
+    const area =
         document.getElementById(
             "questionArea"
         );
 
 
-    area.innerHTML="";
+    area.innerHTML = "";
 
 
     /* =================================================
-       TEXT
+       PHOTO
     ================================================= */
 
-    if(
-        step.type==="textarea" ||
-        step.type==="input"
-    ){
+    if (step.type === "photo") {
 
-        const label=
-            document.createElement(
-                "label"
-            );
+        const label =
+            document.createElement("label");
 
-        label.className=
+        label.className =
             "form-label";
 
-        label.textContent=
+        label.textContent =
+            "Foto da migliorare";
+
+
+        const help =
+            document.createElement("div");
+
+        help.className =
+            "form-help";
+
+        help.textContent =
+            "Carica la foto che allegherai successivamente a Gemini.";
+
+
+        const upload =
+            document.createElement("div");
+
+        upload.className =
+            "upload-box";
+
+
+        const input =
+            document.createElement("input");
+
+        input.type =
+            "file";
+
+        input.accept =
+            "image/*";
+
+        input.className =
+            "upload-input";
+
+        input.id =
+            "photoInput";
+
+
+        const preview =
+            document.createElement("img");
+
+        preview.className =
+            "photo-preview";
+
+        preview.alt =
+            "Anteprima foto";
+
+
+        const uploadIcon =
+            document.createElement("div");
+
+        uploadIcon.className =
+            "upload-icon";
+
+        uploadIcon.textContent =
+            "🖼️";
+
+
+        const uploadTitle =
+            document.createElement("div");
+
+        uploadTitle.className =
+            "upload-title";
+
+        uploadTitle.textContent =
+            "Seleziona una foto";
+
+
+        const uploadDescription =
+            document.createElement("div");
+
+        uploadDescription.className =
+            "upload-description";
+
+        uploadDescription.textContent =
+            "JPG, PNG, WEBP o altra immagine";
+
+
+        upload.appendChild(
+            preview
+        );
+
+        upload.appendChild(
+            uploadIcon
+        );
+
+        upload.appendChild(
+            uploadTitle
+        );
+
+        upload.appendChild(
+            uploadDescription
+        );
+
+        upload.appendChild(
+            input
+        );
+
+
+        upload.addEventListener(
+            "click",
+            () => {
+
+                input.click();
+
+            }
+        );
+
+
+        input.addEventListener(
+            "change",
+            handlePhotoUpload
+        );
+
+
+        if (uploadedPhotoData) {
+
+            preview.src =
+                uploadedPhotoData;
+
+            preview.classList.add(
+                "visible"
+            );
+
+            upload.classList.add(
+                "has-photo"
+            );
+
+            uploadIcon.style.display =
+                "none";
+
+            uploadTitle.textContent =
+                "Foto selezionata ✓";
+
+            uploadDescription.textContent =
+                "Tocca per sostituirla";
+
+        }
+
+
+        area.appendChild(
+            label
+        );
+
+        area.appendChild(
+            help
+        );
+
+        area.appendChild(
+            upload
+        );
+
+        return;
+    }
+
+
+    /* =================================================
+       INPUT / TEXTAREA
+    ================================================= */
+
+    if (
+        step.type === "textarea" ||
+        step.type === "input"
+    ) {
+
+        const label =
+            document.createElement("label");
+
+        label.className =
+            "form-label";
+
+        label.textContent =
             step.title;
 
 
-        if(step.optional){
+        if (step.optional) {
 
-            const badge=
-                document.createElement(
-                    "span"
-                );
+            const badge =
+                document.createElement("span");
 
-            badge.className=
+            badge.className =
                 "optional";
 
-            badge.textContent=
+            badge.textContent =
                 "FACOLTATIVO";
 
             label.appendChild(
                 badge
             );
-
         }
 
 
-        const help=
-            document.createElement(
-                "div"
-            );
+        const help =
+            document.createElement("div");
 
-        help.className=
+        help.className =
             "form-help";
 
-        help.textContent=
+        help.textContent =
             step.description;
 
 
-        const field=
+        const field =
             document.createElement(
-                step.type==="textarea"
+                step.type === "textarea"
                 ? "textarea"
                 : "input"
             );
 
 
-        if(
-            step.type==="input"
-        ){
+        if (step.type === "input") {
 
-            field.type="text";
-
+            field.type =
+                "text";
         }
 
 
-        field.id=
+        field.id =
             "stepInput";
 
 
-        field.placeholder=
+        field.placeholder =
             step.placeholder;
 
 
-        field.value=
+        field.value =
             answers[step.key] || "";
 
 
-        field.autocomplete="off";
+        field.autocomplete =
+            "off";
 
 
         field.addEventListener(
             "input",
-            ()=>{
-                answers[step.key]=
+            () => {
+
+                answers[step.key] =
                     field.value;
+
             }
         );
 
@@ -2989,13 +2933,7 @@ function renderStep(){
             field
         );
 
-
-        /*
-         * Mobile: non apriamo automaticamente
-         * la tastiera, evitando comportamenti strani
-         * nei WebView Android.
-         */
-
+        return;
     }
 
 
@@ -3003,38 +2941,36 @@ function renderStep(){
        OPTIONS
     ================================================= */
 
-    if(
-        step.type==="options"
-    ){
+    if (step.type === "options") {
 
-        const container=
+        const container =
             document.createElement(
                 "div"
             );
 
-        container.className=
+        container.className =
             "options";
 
 
         step.options.forEach(
-            optionData=>{
+            optionData => {
 
-                const button=
+                const button =
                     document.createElement(
                         "button"
                     );
 
-                button.type=
+                button.type =
                     "button";
 
-                button.className=
+                button.className =
                     "option";
 
 
-                if(
-                    answers[step.key]===
+                if (
+                    answers[step.key] ===
                     optionData[2]
-                ){
+                ) {
 
                     button.classList.add(
                         "selected"
@@ -3043,36 +2979,36 @@ function renderStep(){
                 }
 
 
-                const icon=
+                const icon =
                     document.createElement(
                         "span"
                     );
 
-                icon.className=
+                icon.className =
                     "option-icon";
 
-                icon.textContent=
+                icon.textContent =
                     optionData[0];
 
 
-                const name=
+                const name =
                     document.createElement(
                         "span"
                     );
 
-                name.textContent=
+                name.textContent =
                     optionData[1];
 
 
-                const desc=
+                const desc =
                     document.createElement(
                         "span"
                     );
 
-                desc.className=
+                desc.className =
                     "option-description";
 
-                desc.textContent=
+                desc.textContent =
                     optionData[2];
 
 
@@ -3091,18 +3027,20 @@ function renderStep(){
 
                 button.addEventListener(
                     "click",
-                    ()=>{
+                    () => {
 
                         container
                             .querySelectorAll(
                                 ".option"
                             )
                             .forEach(
-                                item=>{
+                                item => {
+
                                     item.classList
                                         .remove(
                                             "selected"
                                         );
+
                                 }
                             );
 
@@ -3112,7 +3050,7 @@ function renderStep(){
                         );
 
 
-                        answers[step.key]=
+                        answers[step.key] =
                             optionData[2];
 
                     }
@@ -3130,99 +3068,160 @@ function renderStep(){
         area.appendChild(
             container
         );
-
     }
 
 }
 
 
-/* =========================================================
+/* =====================================================
+   PHOTO UPLOAD
+===================================================== */
+
+function handlePhotoUpload(event) {
+
+    const file =
+        event.target.files[0];
+
+    if (!file) {
+        return;
+    }
+
+
+    if (!file.type.startsWith("image/")) {
+
+        showToast(
+            "Seleziona un'immagine valida."
+        );
+
+        return;
+    }
+
+
+    const reader =
+        new FileReader();
+
+
+    reader.onload =
+        function(e) {
+
+            uploadedPhotoData =
+                e.target.result;
+
+            answers.photo =
+                file.name;
+
+            renderStep();
+
+            showToast(
+                "Foto caricata ✓"
+            );
+
+        };
+
+
+    reader.readAsDataURL(
+        file
+    );
+
+}
+
+
+/* =====================================================
    NEXT STEP
-========================================================= */
+===================================================== */
 
-function nextStep(){
+function nextStep() {
 
-    const steps=
+    const steps =
         wizardData[currentCategory];
 
-    const step=
+    const step =
         steps[currentStep];
+
+
+    /* PHOTO */
+
+    if (step.type === "photo") {
+
+        if (!uploadedPhotoData) {
+
+            showToast(
+                "Carica una foto per continuare."
+            );
+
+            return;
+        }
+
+    }
 
 
     /* TEXT */
 
-    if(
-        step.type==="textarea" ||
-        step.type==="input"
-    ){
+    if (
+        step.type === "textarea" ||
+        step.type === "input"
+    ) {
 
-        const field=
+        const field =
             document.getElementById(
                 "stepInput"
             );
 
 
-        const value=
+        const value =
             field
             ? field.value.trim()
             : "";
 
 
-        if(
+        if (
             !step.optional &&
             !value
-        ){
+        ) {
 
             showToast(
                 "Compila questo campo per continuare."
             );
 
 
-            if(field){
-
+            if (field) {
                 field.focus();
-
             }
 
-
             return;
-
         }
 
 
-        answers[step.key]=
+        answers[step.key] =
             value;
-
     }
 
 
     /* OPTIONS */
 
-    if(
-        step.type==="options" &&
+    if (
+        step.type === "options" &&
         !answers[step.key]
-    ){
+    ) {
 
         showToast(
             "Seleziona un'opzione per continuare."
         );
 
         return;
-
     }
 
 
-    /* LAST STEP */
+    /* LAST */
 
-    if(
-        currentStep===
-        steps.length-1
-    ){
+    if (
+        currentStep ===
+        steps.length - 1
+    ) {
 
         generatePrompt();
 
         return;
-
     }
 
 
@@ -3232,64 +3231,61 @@ function nextStep(){
 
 
     window.scrollTo({
-        top:0,
-        behavior:"smooth"
+        top: 0,
+        behavior: "smooth"
     });
 
 
     pushHistory();
-
 }
 
 
-/* =========================================================
-   SMART SECTION
-========================================================= */
+/* =====================================================
+   ADD SECTION
+===================================================== */
 
 function addSection(
     sections,
     title,
     content
-){
+) {
 
-    if(
-        content===undefined ||
-        content===null ||
-        String(content).trim()===""
-    ){
+    if (
+        content === undefined ||
+        content === null ||
+        String(content).trim() === ""
+    ) {
 
         return;
-
     }
 
 
     sections.push(
-        title+
-        ":\n"+
+        title +
+        ":\n" +
         String(content).trim()
     );
-
 }
 
 
-/* =========================================================
-   SMART PROMPT ENGINE
-========================================================= */
+/* =====================================================
+   PROMPT ENGINE
+===================================================== */
 
-function generatePrompt(){
+function generatePrompt() {
 
-    let sections=[];
+    let sections = [];
 
-    let finalInstruction="";
+    let finalInstruction = "";
 
 
-    /* =====================================================
+    /* =================================================
        IMAGES
-    ===================================================== */
+    ================================================= */
 
-    if(
-        currentCategory==="images"
-    ){
+    if (
+        currentCategory === "images"
+    ) {
 
         addSection(
             sections,
@@ -3297,13 +3293,11 @@ function generatePrompt(){
             answers.subject
         );
 
-
         addSection(
             sections,
             "VISUAL STYLE",
             answers.style
         );
-
 
         addSection(
             sections,
@@ -3311,20 +3305,17 @@ function generatePrompt(){
             answers.environment
         );
 
-
         addSection(
             sections,
             "CAMERA AND COMPOSITION",
             answers.camera
         );
 
-
         addSection(
             sections,
             "LIGHTING",
             answers.lighting
         );
-
 
         addSection(
             sections,
@@ -3332,57 +3323,49 @@ function generatePrompt(){
             answers.format
         );
 
-
         sections.push(
 `REALISM AND DETAIL:
 Preserve accurate proportions, realistic geometry, believable materials, detailed textures, natural imperfections, physically plausible reflections and consistent spatial relationships.`
         );
-
 
         sections.push(
 `COMPOSITION:
 Create a clear visual hierarchy. The primary subject must remain the main focal point. Maintain intentional framing, balanced negative space and convincing depth.`
         );
 
-
         sections.push(
 `CAMERA QUALITY:
 Simulate a professional high-end camera and lens with realistic optical characteristics, precise focus, natural depth of field and believable perspective.`
         );
-
 
         sections.push(
 `COLOR AND LIGHT:
 Maintain coherent colors, realistic light interaction, natural highlights and shadows, controlled contrast and professional color grading.`
         );
 
-
         sections.push(
 `QUALITY:
 Ultra-high resolution, highly detailed surfaces, crisp primary subject, realistic micro-details, high dynamic range and polished commercial-quality rendering.`
         );
-
 
         sections.push(
 `AVOID:
 Blurry details, distorted geometry, malformed objects, duplicated elements, incorrect proportions, unnatural perspective, unrealistic materials, visual artifacts, excessive saturation and unnecessary objects.`
         );
 
-
-        finalInstruction=
+        finalInstruction =
 `FINAL DIRECTIVE:
 Create the final image as a polished professional result. Follow every requested requirement carefully and prioritize subject accuracy, composition, realism, lighting consistency, material quality and visual coherence.`;
-
     }
 
 
-    /* =====================================================
+    /* =================================================
        LOGOS
-    ===================================================== */
+    ================================================= */
 
-    if(
-        currentCategory==="logos"
-    ){
+    if (
+        currentCategory === "logos"
+    ) {
 
         addSection(
             sections,
@@ -3390,13 +3373,11 @@ Create the final image as a polished professional result. Follow every requested
             answers.brand
         );
 
-
         addSection(
             sections,
             "BUSINESS AND SECTOR",
             answers.sector
         );
-
 
         addSection(
             sections,
@@ -3404,13 +3385,11 @@ Create the final image as a polished professional result. Follow every requested
             answers.concept
         );
 
-
         addSection(
             sections,
             "VISUAL STYLE",
             answers.style
         );
-
 
         addSection(
             sections,
@@ -3418,13 +3397,11 @@ Create the final image as a polished professional result. Follow every requested
             answers.colors
         );
 
-
         addSection(
             sections,
             "TYPOGRAPHY",
             answers.typography
         );
-
 
         addSection(
             sections,
@@ -3432,45 +3409,39 @@ Create the final image as a polished professional result. Follow every requested
             answers.usage
         );
 
-
         sections.push(
 `LOGO CONSTRUCTION:
 Create a distinctive, memorable and visually balanced identity. Use deliberate geometry, clean spacing, strong alignment and a recognizable silhouette.`
         );
-
 
         sections.push(
 `SCALABILITY:
 The logo must remain clear and recognizable at very small sizes and at large sizes.`
         );
 
-
         sections.push(
 `PROFESSIONAL STANDARD:
 The result should look like a professional identity system rather than a generic AI-generated symbol.`
         );
-
 
         sections.push(
 `AVOID:
 Generic symbols, unnecessary complexity, weak typography, poor spacing, excessive decoration, visual clutter and amateur proportions.`
         );
 
-
-        finalInstruction=
+        finalInstruction =
 `FINAL DIRECTIVE:
 Create a polished professional logo concept that communicates the brand clearly and can function as a real-world visual identity.`;
-
     }
 
 
-    /* =====================================================
+    /* =================================================
        SOCIAL
-    ===================================================== */
+    ================================================= */
 
-    if(
-        currentCategory==="social"
-    ){
+    if (
+        currentCategory === "social"
+    ) {
 
         addSection(
             sections,
@@ -3478,13 +3449,11 @@ Create a polished professional logo concept that communicates the brand clearly 
             answers.platform
         );
 
-
         addSection(
             sections,
             "CONTENT TYPE",
             answers.type
         );
-
 
         addSection(
             sections,
@@ -3492,13 +3461,11 @@ Create a polished professional logo concept that communicates the brand clearly 
             answers.subject
         );
 
-
         addSection(
             sections,
             "TARGET AUDIENCE",
             answers.target
         );
-
 
         addSection(
             sections,
@@ -3506,13 +3473,11 @@ Create a polished professional logo concept that communicates the brand clearly 
             answers.style
         );
 
-
         addSection(
             sections,
             "FORMAT",
             answers.format
         );
-
 
         addSection(
             sections,
@@ -3520,45 +3485,39 @@ Create a polished professional logo concept that communicates the brand clearly 
             answers.text
         );
 
-
         sections.push(
 `MOBILE-FIRST COMPOSITION:
 The design must remain immediately understandable on a smartphone screen. Prioritize the main subject, readable hierarchy and strong visual impact at small sizes.`
         );
-
 
         sections.push(
 `SOCIAL DESIGN:
 Use professional typography, balanced spacing, clear focal points, appropriate contrast and a composition designed specifically for social media consumption.`
         );
 
-
         sections.push(
 `QUALITY:
 Create a polished, publication-ready social media visual with professional-level composition and visual consistency.`
         );
-
 
         sections.push(
 `AVOID:
 Cluttered layouts, unreadable text, weak contrast, unnecessary decorative elements and confusing visual hierarchy.`
         );
 
-
-        finalInstruction=
+        finalInstruction =
 `FINAL DIRECTIVE:
 Create an attention-grabbing but professional social media visual that communicates the requested message immediately and works naturally on mobile devices.`;
-
     }
 
 
-    /* =====================================================
+    /* =================================================
        WEB
-    ===================================================== */
+    ================================================= */
 
-    if(
-        currentCategory==="web"
-    ){
+    if (
+        currentCategory === "web"
+    ) {
 
         addSection(
             sections,
@@ -3566,13 +3525,11 @@ Create an attention-grabbing but professional social media visual that communica
             answers.type
         );
 
-
         addSection(
             sections,
             "PROJECT NAME",
             answers.name
         );
-
 
         addSection(
             sections,
@@ -3580,13 +3537,11 @@ Create an attention-grabbing but professional social media visual that communica
             answers.sector
         );
 
-
         addSection(
             sections,
             "VISUAL STYLE",
             answers.style
         );
-
 
         addSection(
             sections,
@@ -3594,13 +3549,11 @@ Create an attention-grabbing but professional social media visual that communica
             answers.colors
         );
 
-
         addSection(
             sections,
             "PAGES",
             answers.pages
         );
-
 
         addSection(
             sections,
@@ -3608,45 +3561,39 @@ Create an attention-grabbing but professional social media visual that communica
             answers.features
         );
 
-
         sections.push(
 `UI/UX:
 Create a clear visual hierarchy, intuitive navigation, professional typography, consistent spacing, strong calls to action and coherent reusable interface components.`
         );
-
 
         sections.push(
 `RESPONSIVE DESIGN:
 Design mobile-first while ensuring the interface adapts correctly to tablet and desktop screens.`
         );
 
-
         sections.push(
 `MODERN QUALITY:
 The result should look like a polished professional website produced by a high-quality design agency.`
         );
-
 
         sections.push(
 `AVOID:
 Clutter, inconsistent spacing, poor typography, excessive decoration, confusing navigation and unnecessary interface elements.`
         );
 
-
-        finalInstruction=
+        finalInstruction =
 `FINAL DIRECTIVE:
 Create a coherent, modern and professional website concept where every section supports the user's goal and the overall experience feels intentional and production-ready.`;
-
     }
 
 
-    /* =====================================================
+    /* =================================================
        PRODUCTS
-    ===================================================== */
+    ================================================= */
 
-    if(
-        currentCategory==="products"
-    ){
+    if (
+        currentCategory === "products"
+    ) {
 
         addSection(
             sections,
@@ -3654,13 +3601,11 @@ Create a coherent, modern and professional website concept where every section s
             answers.product
         );
 
-
         addSection(
             sections,
             "MATERIALS AND COLORS",
             answers.materials
         );
-
 
         addSection(
             sections,
@@ -3668,13 +3613,11 @@ Create a coherent, modern and professional website concept where every section s
             answers.background
         );
 
-
         addSection(
             sections,
             "CAMERA ANGLE",
             answers.angle
         );
-
 
         addSection(
             sections,
@@ -3682,13 +3625,11 @@ Create a coherent, modern and professional website concept where every section s
             answers.lighting
         );
 
-
         addSection(
             sections,
             "COMMERCIAL PURPOSE",
             answers.purpose
         );
-
 
         addSection(
             sections,
@@ -3696,45 +3637,39 @@ Create a coherent, modern and professional website concept where every section s
             answers.format
         );
 
-
         sections.push(
 `PRODUCT FIDELITY:
 Preserve the exact shape, proportions, materials, colors and important characteristics of the product.`
         );
-
 
         sections.push(
 `COMMERCIAL PHOTOGRAPHY:
 Use premium product-photography composition, realistic shadows, believable reflections, controlled highlights and professional depth of field.`
         );
 
-
         sections.push(
 `MATERIAL QUALITY:
 Render realistic surface response, subtle micro-textures and physically plausible material properties.`
         );
-
 
         sections.push(
 `AVOID:
 Distorted products, incorrect proportions, unrealistic materials, unwanted objects, excessive reflections, blur and visual artifacts.`
         );
 
-
-        finalInstruction=
+        finalInstruction =
 `FINAL DIRECTIVE:
 Create a polished commercial-quality product photograph suitable for the specified use. The product must remain the unmistakable focal point of the image.`;
-
     }
 
 
-    /* =====================================================
+    /* =================================================
        CUSTOM
-    ===================================================== */
+    ================================================= */
 
-    if(
-        currentCategory==="custom"
-    ){
+    if (
+        currentCategory === "custom"
+    ) {
 
         addSection(
             sections,
@@ -3742,13 +3677,11 @@ Create a polished commercial-quality product photograph suitable for the specifi
             answers.goal
         );
 
-
         addSection(
             sections,
             "SUBJECT",
             answers.subject
         );
-
 
         addSection(
             sections,
@@ -3756,13 +3689,11 @@ Create a polished commercial-quality product photograph suitable for the specifi
             answers.style
         );
 
-
         addSection(
             sections,
             "IMPORTANT DETAILS",
             answers.details
         );
-
 
         addSection(
             sections,
@@ -3770,61 +3701,180 @@ Create a polished commercial-quality product photograph suitable for the specifi
             answers.format
         );
 
-
         sections.push(
 `INTERPRETATION:
 Follow the creative brief carefully. Preserve every explicit requirement and resolve the information into a coherent professional result without inventing unnecessary requirements.`
         );
-
 
         sections.push(
 `QUALITY:
 Prioritize accuracy, clarity, detail, composition, consistency and professional presentation appropriate to the requested result.`
         );
 
-
         sections.push(
 `AVOID:
 Ignoring explicit requirements, adding contradictory elements, unnecessary complexity, low detail and visual inconsistencies.`
         );
 
-
-        finalInstruction=
+        finalInstruction =
 `FINAL DIRECTIVE:
 Produce the strongest professional result possible while remaining faithful to the user's original creative intent.`;
-
     }
 
 
-    /* =====================================================
-       OPTIONAL EXTRA
-    ===================================================== */
+    /* =================================================
+       ENHANCE PHOTO
+    ================================================= */
 
-    const extra=
+    if (
+        currentCategory === "enhance"
+    ) {
+
+        sections.push(
+`REFERENCE IMAGE:
+The user will attach the original photograph separately to Gemini.
+
+IMPORTANT:
+Use the attached image as the primary visual reference. Analyze the original image before making any modification. Preserve the identity and fundamental characteristics of the original image unless the user explicitly requests a change.`
+        );
+
+
+        addSection(
+            sections,
+            "DESIRED IMPROVEMENT",
+            answers.goal
+        );
+
+
+        addSection(
+            sections,
+            "QUALITY ENHANCEMENT LEVEL",
+            answers.quality
+        );
+
+
+        addSection(
+            sections,
+            "LIGHTING TREATMENT",
+            answers.lighting
+        );
+
+
+        addSection(
+            sections,
+            "COLOR TREATMENT",
+            answers.colors
+        );
+
+
+        addSection(
+            sections,
+            "DETAIL ENHANCEMENT",
+            answers.details
+        );
+
+
+        addSection(
+            sections,
+            "ELEMENTS THAT MUST REMAIN UNCHANGED",
+            answers.preserve
+        );
+
+
+        addSection(
+            sections,
+            "ELEMENTS TO REMOVE",
+            answers.remove
+        );
+
+
+        addSection(
+            sections,
+            "FINAL FORMAT",
+            answers.format
+        );
+
+
+        sections.push(
+`IMAGE PRESERVATION:
+Do not unnecessarily redesign or reinterpret the photograph. Preserve the original subject, identity, composition, proportions, important shapes, recognizable features and relevant details unless the user specifically requested their modification.`
+        );
+
+
+        sections.push(
+`REALISTIC ENHANCEMENT:
+Improve image quality while maintaining a natural and believable appearance. Avoid artificial-looking skin, excessive sharpening, halos, plastic textures, oversaturated colors, fake reflections or unrealistic details.`
+        );
+
+
+        sections.push(
+`DETAIL RECOVERY:
+Recover and enhance useful visual information where possible. Improve clarity, fine textures, edges and local detail without creating invented details that contradict the original photograph.`
+        );
+
+
+        sections.push(
+`LIGHT AND COLOR:
+Apply controlled professional color correction and lighting enhancement. Maintain coherent shadows, highlights, exposure, white balance and realistic color relationships.`
+        );
+
+
+        sections.push(
+`ARTIFACT CONTROL:
+Remove or reduce visible compression artifacts, digital noise, unwanted blur and distracting imperfections when appropriate, while preserving natural photographic characteristics.`
+        );
+
+
+        sections.push(
+`PROFESSIONAL RESULT:
+The final image should look like a professionally enhanced version of the original photograph, not like a completely different image.`
+        );
+
+
+        sections.push(
+`AVOID:
+Changing identity, changing the main subject unnecessarily, altering important product characteristics, modifying logos or text incorrectly, inventing objects, excessive retouching, artificial textures, unrealistic skin, distorted geometry and unnecessary changes to the original composition.`
+        );
+
+
+        finalInstruction =
+`FINAL DIRECTIVE:
+Using the photograph attached by the user as the primary reference, produce the highest-quality realistic enhancement possible while respecting every requested modification and preserving everything the user asked to keep unchanged.
+
+Make the result look natural, professional, clean, detailed and faithful to the original photograph.
+
+Do not perform changes that were not requested unless they are necessary to improve technical image quality.`;
+    }
+
+
+    /* =================================================
+       OPTIONAL EXTRA
+    ================================================= */
+
+    const extra =
         answers.extra;
 
 
-    if(
+    if (
         extra &&
         extra.trim()
-    ){
+    ) {
 
         sections.push(
 `ADDITIONAL USER REQUIREMENTS:
 ${extra.trim()}`
         );
-
     }
 
 
-    /* =====================================================
+    /* =================================================
        MASTER INTRO
-    ===================================================== */
+    ================================================= */
 
-    const intro=
+    let intro =
 `You are an expert AI creative assistant.
 
-Your task is to transform the following creative brief into a precise, professional and highly detailed result.
+Your task is to transform the following creative brief into a precise, professional and highly detailed instruction for Gemini.
 
 Follow every explicit requirement carefully.
 
@@ -3832,7 +3882,30 @@ Do not ignore information provided by the user.
 
 Do not introduce unnecessary elements that conflict with the brief.
 
-Prioritize accuracy, clarity, professional quality, consistency and visual coherence.
+Prioritize accuracy, clarity, professional quality, consistency and visual coherence.`;
+
+
+    if (
+        currentCategory === "enhance"
+    ) {
+
+        intro += `
+
+IMAGE EDITING CONTEXT:
+
+The user will provide the original photograph as an attachment to Gemini together with this prompt.
+
+The attached photograph is the primary reference.
+
+Analyze the actual image carefully before applying any requested modification.
+
+Do not assume visual details that are not present in the uploaded image.
+
+Preserve important characteristics unless the user explicitly asks to change them.`;
+    }
+
+
+    intro += `
 
 CREATIVE SPECIFICATION
 ======================
@@ -3840,26 +3913,24 @@ CREATIVE SPECIFICATION
 `;
 
 
-    generatedPrompt=
-        intro+
-        sections.join(
-            "\n\n"
-        )+
-        "\n\n"+
+    generatedPrompt =
+        intro +
+        sections.join("\n\n") +
+        "\n\n" +
         finalInstruction;
 
 
-    /* =====================================================
+    /* =================================================
        RESULT
-    ===================================================== */
+    ================================================= */
 
     document.getElementById(
         "generatedPrompt"
-    ).textContent=
+    ).textContent =
         generatedPrompt;
 
 
-    const words=
+    const words =
         generatedPrompt
             .trim()
             .split(/\s+/)
@@ -3869,17 +3940,17 @@ CREATIVE SPECIFICATION
 
     document.getElementById(
         "wordCount"
-    ).textContent=
+    ).textContent =
         words;
 
 
     document.getElementById(
         "formatResult"
-    ).textContent=
+    ).textContent =
         getFormat();
 
 
-    isEditing=false;
+    isEditing = false;
 
 
     showScreen(
@@ -3888,17 +3959,16 @@ CREATIVE SPECIFICATION
 
 
     pushHistory();
-
 }
 
 
-/* =========================================================
+/* =====================================================
    FORMAT
-========================================================= */
+===================================================== */
 
-function getFormat(){
+function getFormat() {
 
-    return(
+    return (
         answers.format ||
         "—"
     );
@@ -3906,15 +3976,15 @@ function getFormat(){
 }
 
 
-/* =========================================================
+/* =====================================================
    EDIT PROMPT
-========================================================= */
+===================================================== */
 
-function editPrompt(){
+function editPrompt() {
 
-    isEditing=true;
+    isEditing = true;
 
-    currentStep=0;
+    currentStep = 0;
 
     renderStep();
 
@@ -3922,139 +3992,121 @@ function editPrompt(){
         "wizardScreen"
     );
 
-
     pushHistory();
-
 }
 
 
-/* =========================================================
+/* =====================================================
    NEW PROMPT
-========================================================= */
+===================================================== */
 
-function newPrompt(){
+function newPrompt() {
 
     resetAnswers();
 
-    currentStep=0;
+    currentStep = 0;
 
-    currentCategory="";
+    currentCategory = "";
 
-    isEditing=false;
+    isEditing = false;
 
     showScreen(
         "homeScreen"
     );
 
-
     clearHistory();
-
 }
 
 
-/* =========================================================
+/* =====================================================
    EXIT WIZARD
-========================================================= */
+===================================================== */
 
-function exitWizard(){
+function exitWizard() {
 
     resetAnswers();
 
-    currentStep=0;
+    currentStep = 0;
 
-    currentCategory="";
+    currentCategory = "";
 
-    isEditing=false;
+    isEditing = false;
 
     showScreen(
         "homeScreen"
     );
 
-
     clearHistory();
-
 }
 
 
-/* =========================================================
+/* =====================================================
    RESET ANSWERS
-========================================================= */
+===================================================== */
 
-function resetAnswers(){
+function resetAnswers() {
 
-    answers={};
+    answers = {};
 
-    generatedPrompt="";
+    generatedPrompt = "";
+
+    uploadedPhotoData = "";
 
 
-    const result=
+    const result =
         document.getElementById(
             "generatedPrompt"
         );
 
-
-    if(result){
-
-        result.textContent="";
-
+    if (result) {
+        result.textContent = "";
     }
 
 
-    const words=
+    const words =
         document.getElementById(
             "wordCount"
         );
 
-
-    if(words){
-
-        words.textContent="0";
-
+    if (words) {
+        words.textContent = "0";
     }
 
 
-    const format=
+    const format =
         document.getElementById(
             "formatResult"
         );
 
-
-    if(format){
-
-        format.textContent="—";
-
+    if (format) {
+        format.textContent = "—";
     }
-
 }
 
 
-/* =========================================================
+/* =====================================================
    SHOW SCREEN
-========================================================= */
+===================================================== */
 
-function showScreen(id){
+function showScreen(id) {
 
     document
-        .querySelectorAll(
-            ".screen"
-        )
+        .querySelectorAll(".screen")
         .forEach(
-            screen=>{
+            screen => {
 
                 screen.classList
-                    .remove(
-                        "active"
-                    );
+                    .remove("active");
 
             }
         );
 
 
-    const screen=
+    const screen =
         document.getElementById(id);
 
 
-    if(screen){
+    if (screen) {
 
         screen.classList.add(
             "active"
@@ -4067,28 +4119,26 @@ function showScreen(id){
         0,
         0
     );
-
 }
 
 
-/* =========================================================
+/* =====================================================
    COPY PROMPT
-========================================================= */
+===================================================== */
 
-async function copyPrompt(){
+async function copyPrompt() {
 
-    if(!generatedPrompt){
+    if (!generatedPrompt) {
 
         showToast(
             "Nessun prompt da copiare."
         );
 
         return;
-
     }
 
 
-    try{
+    try {
 
         await navigator
             .clipboard
@@ -4102,23 +4152,22 @@ async function copyPrompt(){
         );
 
 
-    }catch(error){
+    } catch (error) {
 
-        const textarea=
+        const textarea =
             document.createElement(
                 "textarea"
             );
 
 
-        textarea.value=
+        textarea.value =
             generatedPrompt;
 
 
-        textarea.style.position=
+        textarea.style.position =
             "fixed";
 
-
-        textarea.style.opacity=
+        textarea.style.opacity =
             "0";
 
 
@@ -4128,11 +4177,10 @@ async function copyPrompt(){
 
 
         textarea.focus();
-
         textarea.select();
 
 
-        try{
+        try {
 
             document.execCommand(
                 "copy"
@@ -4144,7 +4192,7 @@ async function copyPrompt(){
             );
 
 
-        }catch(e){
+        } catch (e) {
 
             showToast(
                 "Impossibile copiare automaticamente."
@@ -4154,28 +4202,26 @@ async function copyPrompt(){
 
 
         textarea.remove();
-
     }
-
 }
 
 
-/* =========================================================
+/* =====================================================
    TOAST
-========================================================= */
+===================================================== */
 
 let toastTimer;
 
 
-function showToast(message){
+function showToast(message) {
 
-    const toast=
+    const toast =
         document.getElementById(
             "toast"
         );
 
 
-    toast.textContent=
+    toast.textContent =
         message;
 
 
@@ -4189,9 +4235,9 @@ function showToast(message){
     );
 
 
-    toastTimer=
+    toastTimer =
         setTimeout(
-            ()=>{
+            () => {
 
                 toast.classList.remove(
                     "show"
@@ -4200,39 +4246,34 @@ function showToast(message){
             },
             2300
         );
-
 }
 
 
-/* =========================================================
-   HISTORY STATE
-   Serve soprattutto per WebView / APK.
-========================================================= */
+/* =====================================================
+   HISTORY
+===================================================== */
 
-function pushHistory(){
+function pushHistory() {
 
-    try{
+    try {
 
         history.pushState(
             {
-                promptForge:true
+                promptForge: true
             },
             "",
             "#app"
         );
 
-    }catch(error){
-
-        /* Nessun problema se history non è disponibile. */
-
+    } catch (error) {
+        /* Ignora */
     }
-
 }
 
 
-function clearHistory(){
+function clearHistory() {
 
-    try{
+    try {
 
         history.replaceState(
             null,
@@ -4241,66 +4282,48 @@ function clearHistory(){
             window.location.search
         );
 
-    }catch(error){
-
+    } catch (error) {
         /* Ignora */
-
     }
-
 }
 
 
-/* =========================================================
+/* =====================================================
    ANDROID / BROWSER BACK
-========================================================= */
+===================================================== */
 
 window.addEventListener(
     "popstate",
-    ()=>{
-        
-        /*
-         * Se siamo nel risultato,
-         * torna alla home.
-         */
+    () => {
 
-        if(
+
+        if (
             document
                 .getElementById(
                     "resultScreen"
                 )
                 .classList
-                .contains(
-                    "active"
-                )
-        ){
+                .contains("active")
+        ) {
 
             newPrompt();
 
             return;
-
         }
 
 
-        /*
-         * Se siamo nel wizard,
-         * torna alla home e cancella.
-         */
-
-        if(
+        if (
             document
                 .getElementById(
                     "wizardScreen"
                 )
                 .classList
-                .contains(
-                    "active"
-                )
-        ){
+                .contains("active")
+        ) {
 
             exitWizard();
 
             return;
-
         }
 
 
@@ -4312,82 +4335,79 @@ window.addEventListener(
 );
 
 
-/* =========================================================
+/* =====================================================
    KEYBOARD SAFETY
-========================================================= */
+===================================================== */
 
 document.addEventListener(
     "focusin",
-    event=>{
+    event => {
 
-        if(
-            event.target.tagName===
-            "INPUT" ||
-            event.target.tagName===
-            "TEXTAREA"
-        ){
+        if (
+            event.target.tagName === "INPUT" ||
+            event.target.tagName === "TEXTAREA"
+        ) {
 
             setTimeout(
-                ()=>{
+                () => {
 
                     event.target.scrollIntoView(
                         {
-                            behavior:"smooth",
-                            block:"center"
+                            behavior: "smooth",
+                            block: "center"
                         }
                     );
 
                 },
                 250
             );
-
         }
 
     }
 );
 
 
-/* =========================================================
+/* =====================================================
    PREVENT DOUBLE TAP ZOOM
-========================================================= */
+===================================================== */
 
-let lastTouchEnd=0;
+let lastTouchEnd = 0;
 
 
 document.addEventListener(
     "touchend",
-    event=>{
+    event => {
 
-        const now=
+        const now =
             Date.now();
 
 
-        if(
-            now-lastTouchEnd<=300
-        ){
+        if (
+            now - lastTouchEnd <= 300
+        ) {
 
             event.preventDefault();
 
         }
 
 
-        lastTouchEnd=
+        lastTouchEnd =
             now;
 
     },
     {
-        passive:false
+        passive: false
     }
 );
 
 
-/* =========================================================
+/* =====================================================
    INIT
-========================================================= */
+===================================================== */
 
 document.addEventListener(
     "DOMContentLoaded",
-    ()=>{
+    () => {
 
         resetAnswers();
 
@@ -4400,7 +4420,5 @@ document.addEventListener(
 
 </script>
 
-
 </body>
-
 </html>
